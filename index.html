@@ -8,7 +8,9 @@
 <meta name="theme-color" content="#0E1013">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Praveen Sinwar · Frontend Developer">
-<meta property="og:description" content="Frontend developer. Featured projects include a Node.js URL shortener API and a PDF search engine.">
+<meta property="og:description" content="Explore Fitcheck, Snip and Askdoc by Praveen Sinwar, a frontend developer in Jaipur.">
+<meta property="og:image" content="https://cryoviper.github.io/portfolio/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1013'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' rx='6' fill='none' stroke='%23333740'/%3E%3Ctext x='16' y='21' font-family='ui-monospace,Menlo,monospace' font-weight='700' font-size='13' text-anchor='middle' fill='%23F2A33A'%3Eps%3C/text%3E%3C/svg%3E">
 <title>Praveen Sinwar · Frontend Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,6 +221,13 @@ footer a:hover{color:var(--ink)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+#menu{display:none}.reach{align-self:center;color:var(--mute);font-size:14px;margin-left:5px;text-underline-offset:5px}
+.creds a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:4px}.creds{display:grid;gap:8px;font-size:14px}.creds span{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:9px}
+small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px solid var(--accent);padding-left:14px;font-size:13px}
+.shot{display:block;text-decoration:none}.shot img{width:100%;display:block}.shot span{display:flex;justify-content:space-between;padding:12px 15px;font:12px/1.5 var(--mono);gap:10px;color:var(--mute)}.shot b{color:var(--accent);font-weight:500}
+.btn:disabled{opacity:.65;cursor:default}.when,.hint,.stack h3{color:#acaeae!important}
+@media(max-width:740px){#menu{display:block;background:none;color:var(--ink);border:1px solid var(--line-2);padding:10px 14px;border-radius:9px;margin-left:auto;font:14px var(--mono)}.nav nav{display:none}.nav nav.open{display:block;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 18px}.nav nav.open ul{display:grid}.nav ul a{width:100%}.sec-head{display:block}.sec-head .mono{display:block;margin-bottom:6px}.tabs button{white-space:normal;font-size:12px;padding:10px 5px;text-align:center;flex:1}.tabs{overflow:visible}.ctas .btn{padding-inline:13px}.reach{margin:8px 0}.shot span{font-size:11px}.exp{grid-template-columns:1fr}.tabs{flex-direction:row;border:0}.tabs button{border-left:0;border-bottom:2px solid transparent}.tabs button[aria-selected=true]{border-color:var(--accent)}}
 </style>
 </head>
 <body>
@@ -227,7 +236,7 @@ footer a:hover{color:var(--ink)}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Praveen Sinwar, back to top"><b>ps</b><span>praveen sinwar</span></a>
-    <nav aria-label="Main">
+    <button id="menu" aria-controls="mainnav" aria-expanded="false">☰ Menu</button><nav id="mainnav" aria-label="Main">
       <ul>
         <li><a href="#about">about</a></li>
         <li><a href="#experience">experience</a></li>
@@ -249,10 +258,10 @@ footer a:hover{color:var(--ink)}
         <span class="status"><i></i>open to remote frontend roles</span>
         <h1>Praveen Sinwar</h1>
         <p class="role"><b>Frontend developer</b> in Jaipur, India.</p>
-        <p class="lede">I build web apps that load fast, work on every screen and come with <b>tests</b>. Mostly React and JavaScript, with Node.js when a project needs a backend. Right now I'm studying BCA and shipping projects every week.</p>
+        <p class="lede">I build web apps with <b>React and JavaScript</b>. My latest projects help people compare a résumé with a job opening, search a PDF and track clicks on short links.</p>
         <div class="ctas">
           <a class="btn primary" href="#projects">See my projects</a>
-          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn" download="Praveen-Sinwar.pdf" href="Praveen-Sinwar.pdf">Résumé ↓</a><a class="reach" href="#contact">Get in touch ↗</a>
         </div>
       </div>
       <div class="desk">
@@ -274,9 +283,9 @@ footer a:hover{color:var(--ink)}
       <div class="sec-head"><span class="mono">~/about</span><h2 id="about-h">About me</h2></div>
       <div class="about">
         <div>
-          <p>Hi, I'm Praveen. I got into web development by building sites for real clients, and in <b>January 2025</b> I started my own small studio, <a href="https://xyron.studio" target="_blank" rel="noopener">Xyron Studio</a>. Talking to clients and shipping on deadlines taught me a lot about what actually matters in software.</p>
-          <p>These days I'm going deeper on fundamentals: data structures, testing, and how things work under the hood. My recent projects include a <b>REST API with analytics</b> and a <b>search engine for PDFs</b> written from scratch.</p>
-          <p>I'm a first-year BCA student at MDSU Ajmer, and I hold the <b>Google UX Design</b> and <b>Meta Front-End Developer</b> certificates.</p>
+          <p>I got into web development through client work. For one musician, I connected a portfolio to YouTube so new videos would appear without a manual site update.</p>
+          <p>Now I’m interested in what can run entirely in the browser. Both <b>Fitcheck</b> and <b>Askdoc</b> process PDFs on your device, so your documents stay private.</p>
+          <p>I’m a <b>second-year BCA student at MDSU, Ajmer</b>. I expect to graduate in 2028. I’m studying data structures and testing alongside my coursework.</p><div class="creds"><strong>Certifications</strong><span><a href="https://coursera.org/share/fa82e69b3f097d4a1a128169e710bc86" target="_blank" rel="noopener">Google UX Design ↗</a> <small>June 2026</small></span><span><a href="https://coursera.org/share/225698638c0576fe2ed73c4859f09e78" target="_blank" rel="noopener">Introduction to Front-End Development ↗</a> <small>Meta · June 2026</small></span></div>
         </div>
         <div class="stack">
           <h3>Tech I use most</h3>
@@ -294,39 +303,30 @@ footer a:hover{color:var(--ink)}
 
   <section class="sec" id="experience" aria-labelledby="exp-h">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">~/experience</span><h2 id="exp-h">Where I've worked</h2></div>
+      <div class="sec-head"><span class="mono">~/experience</span><h2 id="exp-h">Experience &amp; Education</h2></div>
       <div class="exp">
         <div class="tabs" role="tablist" aria-label="Experience">
           <button role="tab" id="t-xyron" aria-controls="p-xyron" aria-selected="true">Xyron Studio</button>
-          <button role="tab" id="t-hack" aria-controls="p-hack" aria-selected="false" tabindex="-1">AI-Tourism Hackathon</button>
-          <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">MDSU · BCA</button>
+          
+          <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">MDSU</button>
         </div>
         <div>
           <div class="tabpanel" role="tabpanel" id="p-xyron" aria-labelledby="t-xyron">
             <h3>Founder &amp; Web Developer <span>@ Xyron Studio</span></h3>
-            <p class="when">Jan 2025 – Present · Remote</p>
+            <p class="when">Jan 2025 – 2026 · Remote · Studio closed</p>
             <ul>
-              <li>Design and build websites for clients in India and abroad, from the first call to launch and hosting.</li>
+              <li>Managed client projects in India and abroad, from the first call through deployment and hosting.</li>
               <li>Built client sites including a musician's portfolio with the YouTube Data API and Spotify embeds, and a Flask e-commerce store.</li>
               <li>Built the studio's internal tools: a lead tracker with Supabase auth, roles and a browser dialer, plus serverless AI autofill.</li>
-              <li>Fixed production issues like SPA routing on cPanel, lazy-loading race conditions, and secrets committed to code.</li>
+              <li>Fixed routing errors on cPanel and resolved timing issues that prevented content from loading.</li>
             </ul>
           </div>
-          <div class="tabpanel" role="tabpanel" id="p-hack" aria-labelledby="t-hack" hidden>
-            <h3>ML &amp; Integration <span>@ AI-Tourism Hackathon</span></h3>
-            <p class="when">Oct 2026 · Graphic Era University, Dehradun</p>
-            <ul>
-              <li>Worked on a four-person team at the AI-Tourism Hackathon.</li>
-              <li>Owned the dataset, a baseline vs XGBoost forecast, and connecting the model to the backend.</li>
-              <li>After mentor feedback, we talked to resorts directly and switched from synthetic to real data.</li>
-            </ul>
-          </div>
+          
           <div class="tabpanel" role="tabpanel" id="p-edu" aria-labelledby="t-edu" hidden>
             <h3>Bachelor of Computer Applications <span>@ MDSU</span></h3>
-            <p class="when">2026 – Present · Ajmer</p>
+            <p class="when">2025 – 2028 (expected) · Ajmer</p>
             <ul>
-              <li>First year. Studying programming, databases and computer fundamentals.</li>
-              <li>Google UX Design certificate and Meta Front-End Developer certificate.</li>
+              <li>Completed first-year coursework in programming, databases and computer fundamentals.</li><li>Second year in 2027, with graduation expected in 2028.</li>
             </ul>
           </div>
         </div>
@@ -336,13 +336,13 @@ footer a:hover{color:var(--ink)}
 
   <section class="sec" id="projects" aria-labelledby="proj-h">
     <div class="wrap">
-      <div class="sec-head"><span class="mono">~/projects</span><h2 id="proj-h">Things I've built</h2></div>
+      <div class="sec-head"><span class="mono">~/projects</span><h2 id="proj-h">Selected Projects</h2></div>
 
-      <div class="feat">
+      <div class="feat"><article class="fp"><div><p class="over">01 / Résumé analyzer</p><h3><a href="https://cryoviper.github.io/resume-analyzer/">Fitcheck</a></h3><p class="desc">Compare a résumé with a job description to find missing skills and weak bullet points. The PDF stays in your browser.</p><p class="sample">Recognizes 90+ skills, including aliases such as ReactJS for React.</p><ul class="tech"><li>JavaScript</li><li>PDF.js</li><li>Tests</li></ul><div class="links"><a class="live" href="https://cryoviper.github.io/resume-analyzer/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/cryoviper/resume-analyzer" target="_blank" rel="noopener">Source</a></div></div><a class="code shot" href="https://cryoviper.github.io/resume-analyzer/" target="_blank" rel="noopener"><img alt="Fitcheck · Sample results" src="fitcheck.jpg"><span>Fitcheck · Sample results <b>Open demo ↗</b></span></a></article>
         <article class="fp">
           <div>
-            <p class="over">Featured project</p>
-            <h3><a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener">Snip, a URL shortener API</a></h3>
+            <p class="over">02 / URL shortener API</p>
+            <h3><a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener">Snip</a></h3>
             <p class="desc">A REST API in Node.js and Express with SQLite. Custom aliases, QR codes and click analytics by day, referrer and device. Built with abuse in mind: rate limits, only http(s) links, prepared statements, and delete tokens stored as hashes.</p>
             <ul class="tech"><li>Node.js</li><li>Express</li><li>SQLite</li><li>Supertest · 11 tests</li><li>Docker</li></ul>
             <div class="links">
@@ -365,27 +365,16 @@ footer a:hover{color:var(--ink)}
 
         <article class="fp">
           <div>
-            <p class="over">Featured project</p>
-            <h3><a href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener">Askdoc, PDF question answering</a></h3>
+            <p class="over">03 / PDF search</p>
+            <h3><a href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener">Askdoc</a></h3>
             <p class="desc">Open a PDF and ask questions in plain English. Answers come with the page number and the sentence highlighted. It's a small search engine written from scratch: chunking, stemming and BM25 ranking, all in the browser.</p>
-            <ul class="tech"><li>JavaScript</li><li>PDF.js</li><li>BM25</li><li>node:test</li></ul>
+            <ul class="tech"><li>JavaScript</li><li>PDF.js</li><li>BM25</li><li>8 tests</li></ul>
             <div class="links">
               <a class="live" href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
               <a href="https://github.com/cryoviper/pdf-qa" target="_blank" rel="noopener">Source</a>
             </div>
           </div>
-          <div class="code">
-            <div class="code-top"><i></i><i></i><i></i><span>js/search.js</span></div>
-<pre><span class="c">// BM25 score of one passage for the query</span>
-<span class="k">for</span> (<span class="k">const</span> t <span class="k">of</span> terms) {
-  <span class="k">const</span> f = doc.tf.<span class="f">get</span>(t);
-  <span class="k">if</span> (!f) <span class="k">continue</span>;
-  score += <span class="f">idf</span>(t) * (f * (k1 + <span class="s">1</span>)) /
-    (f + k1 * (<span class="s">1</span> - b + b * doc.len / avgLen));
-}
-<span class="c">&gt; "How many leave days do we get?"</span>
-<span class="ok">"Every employee gets 24 days of paid leave…"</span> <span class="c">p.3</span></pre>
-          </div>
+          <a class="code shot" href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener"><img alt="Askdoc · Sample handbook" src="askdoc.jpg"><span>Askdoc · Sample handbook <b>Open demo ↗</b></span></a>
         </article>
       </div>
 
@@ -394,11 +383,11 @@ footer a:hover{color:var(--ink)}
 
       <div class="client">
         <h3>Client work</h3>
-        <p>Real projects for real people.</p>
+        <p>A selection of sites I built through Xyron Studio.</p>
         <ul class="clist">
           <li><div><b>Shiva Dawoliwala, artist portfolio</b><span class="d">A musician's site with his latest YouTube videos and Spotify tracks pulled in by API.</span></div><a href="https://shivadawoliwala.com" target="_blank" rel="noopener">shivadawoliwala.com ↗</a></li>
           <li><div><b>Xyron Studio, studio website</b><span class="d">React, Vite, Tailwind and Framer Motion, with a multi-step intake form, SEO and security headers.</span></div><a href="https://xyron.studio" target="_blank" rel="noopener">xyron.studio ↗</a></li>
-          <li><div><b>Infinite Parfumes, e-commerce</b><span class="d">A fragrance store in Flask on cPanel. I moved hardcoded secrets into environment variables.</span></div><em>client project</em></li>
+          <li><div><b>Infinite Parfumes, e-commerce</b><span class="d">A fragrance store in Flask on cPanel. I configured the deployment to read credentials from environment variables.</span></div><em>client project</em></li>
         </ul>
       </div>
     </div>
@@ -410,14 +399,7 @@ footer a:hover{color:var(--ink)}
       <h2 id="contact-h">Let's work together</h2>
       <p>I'm looking for a remote frontend or web developer role, or an internship. If you're hiring, or just want to talk about a project, my inbox is open.</p>
       <div class="ctas">
-        <a class="btn primary" href="mailto:hello@xyron.studio">Say hello</a>
-        <button class="btn" type="button" id="copyEmail">Copy email</button>
-        <a class="btn" href="https://github.com/cryoviper" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <span class="email" id="emailText">hello@xyron.studio</span>
-    </div>
-  </section>
-</main>
+        <a class="btn primary" href="https://github.com/cryoviper" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="mailto:hello@xyron.studio">Email me ↗</a><a class="btn" href="https://www.linkedin.com/in/praveen-sinwar-b4691934b/" target="_blank" rel="noopener">LinkedIn ↗</a></div><span class="email">hello@xyron.studio</span></div></section></main>
 
 <footer>
   <div class="wrap">
@@ -436,7 +418,6 @@ footer a:hover{color:var(--ink)}
   var OTHERS = [
     {t:'Brief, AI notes SaaS', d:'Turns messy notes into a summary, action items and decisions. Gemini with a JSON response schema, daily quotas and an offline fallback.', tech:['React','LLM','Serverless'], live:'ai-saas'},
     {t:'Nook storefront', d:'E-commerce frontend with filters, a cart drawer and a validated checkout. Cart logic in cents, unit tested.', tech:['React','useReducer','Vitest'], live:'storefront'},
-    {t:'Fitcheck resume analyzer', d:'Scores a resume against a job post and lists missing skills. Reads PDFs in the browser, no uploads.', tech:['JavaScript','PDF.js','Tests'], live:'resume-analyzer'},
     {t:'Reel show finder', d:'Search TV shows, browse seasons and cast, keep a watchlist. Custom hooks and cancelled stale requests.', tech:['React','REST API','Hooks'], live:'show-finder'},
     {t:'Penny expense tracker', d:'Monthly budgets, SVG charts without a library and CSV export. Money stored in paise to avoid float errors.', tech:['JavaScript','SVG'], live:'expense-tracker'},
     {t:'Nimbus weather', d:'Accessible city autocomplete, geolocation, hourly and 7-day forecasts in the city’s own timezone.', tech:['JavaScript','REST API'], live:'weather-app'}
@@ -497,15 +478,14 @@ footer a:hover{color:var(--ink)}
     });
   });
 
-  /* ---------- copy email ---------- */
-  var cp = document.getElementById('copyEmail');
-  cp.addEventListener('click', function(){
-    var done = function(t){ cp.textContent = t; setTimeout(function(){ cp.textContent = 'Copy email'; }, 1600); };
-    var sel = function(){ var r = document.createRange(); r.selectNodeContents(document.getElementById('emailText')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected'); };
-    try { navigator.clipboard.writeText('hello@xyron.studio').then(function(){ done('Copied'); }, sel); } catch (e) { sel(); }
-  });
-
-  /* ---------- terminal ---------- */
+  
+const toggle=document.querySelector('#menu'),mainnav=document.querySelector('#mainnav');
+function menuOpen(on){mainnav.classList.toggle('open',on);toggle.setAttribute('aria-expanded',String(on));toggle.textContent=on?'× Close':'☰ Menu'}
+toggle.onclick=()=>menuOpen(!mainnav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!toggle.contains(e.target))menuOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mainnav.classList.contains('open')){menuOpen(false);toggle.focus()}});
+if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textContent='Tap the keys, or use the menu to explore.';
+/* ---------- terminal ---------- */
   var typedEl = document.getElementById('typed'), outEl = document.getElementById('out');
   var buffer = '';
   var COMMANDS = {
