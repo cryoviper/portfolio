@@ -685,7 +685,7 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
   });
 
   // auto demo while the visitor hasn't typed
-  var DEMOS = [['npm run dev', 'ready in 312 ms → localhost:5173'], ['npm test', '# pass 42  # fail 0'], ['git push origin main', 'deployed to github pages ✓'], ['help', COMMANDS.help]];
+  var DEMOS = [['ls', COMMANDS.ls], ['whoami', COMMANDS.whoami], ['help', COMMANDS.help]];
   var demoIdx = 0, demoTimer = null;
   var codeFor = function(ch){ if (ch === ' ') return 'Space'; if (/[a-z]/.test(ch)) return 'Key' + ch.toUpperCase(); if (/[0-9]/.test(ch)) return 'Digit' + ch; return {'-':'Minus','/':'Slash','.':'Period'}[ch]; };
   function demo(){
