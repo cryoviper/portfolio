@@ -307,7 +307,7 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
       <div class="exp">
         <div class="tabs" role="tablist" aria-label="Experience">
           <button role="tab" id="t-xyron" aria-controls="p-xyron" aria-selected="true">Xyron Studio</button>
-          
+
           <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">MDSU</button>
         </div>
         <div>
@@ -321,7 +321,7 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
               <li>Fixed routing errors on cPanel and resolved timing issues that prevented content from loading.</li>
             </ul>
           </div>
-          
+
           <div class="tabpanel" role="tabpanel" id="p-edu" aria-labelledby="t-edu" hidden>
             <h3>Bachelor of Computer Applications <span>@ MDSU</span></h3>
             <p class="when">2025 – 2028 (expected) · Ajmer</p>
@@ -344,22 +344,22 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
             <p class="over">02 / URL shortener API</p>
             <h3><a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener">Snip</a></h3>
             <p class="desc">A REST API in Node.js and Express with SQLite. Custom aliases, QR codes and click analytics by day, referrer and device. Built with abuse in mind: rate limits, only http(s) links, prepared statements, and delete tokens stored as hashes.</p>
-            <ul class="tech"><li>Node.js</li><li>Express</li><li>SQLite</li><li>Supertest · 11 tests</li><li>Docker</li></ul>
+            <ul class="tech"><li>Node.js</li><li>Express</li><li>SQLite</li><li>12 API &amp; unit tests</li><li>Docker</li></ul>
             <div class="links">
               <a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener">Source <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
             </div>
           </div>
           <div class="code">
-            <div class="code-top"><i></i><i></i><i></i><span>terminal</span></div>
-<pre><span class="c">$</span> curl -X POST /api/links \
-    -d <span class="s">'{"url":"github.com/cryoviper","slug":"praveen"}'</span>
-<span class="ok">201</span> { <span class="s">"short"</span>: <span class="s">"snip.app/praveen"</span>, <span class="s">"token"</span>: <span class="s">"…"</span> }
+            <div class="code-top"><i></i><i></i><i></i><span>local API example · abbreviated</span></div>
+<pre><span class="c">$</span> curl http://localhost:3000/api/links \
+  --json <span class="s">'{"url":"github.com/cryoviper","slug":"praveen"}'</span>
+<span class="ok">201</span> { <span class="s">"short"</span>: <span class="s">"http://localhost:3000/praveen"</span>, <span class="s">"token"</span>: <span class="s">"…"</span> }
 
-<span class="c">$</span> curl -I /praveen
+<span class="c">$</span> curl -I http://localhost:3000/praveen
 <span class="ok">302</span> Location: https://github.com/cryoviper
 
-<span class="c">$</span> curl /api/links/praveen
-{ <span class="s">"clicks"</span>: <span class="s">128</span>, <span class="s">"devices"</span>: [{ <span class="s">"name"</span>: <span class="s">"Mobile"</span>, <span class="s">"n"</span>: <span class="s">81</span> }] }</pre>
+<span class="c">$</span> curl http://localhost:3000/api/links/praveen
+{ <span class="s">"clicks"</span>: <span class="s">1</span>, <span class="s">"devices"</span>: [{ <span class="s">"name"</span>: <span class="s">"Desktop"</span>, <span class="s">"n"</span>: <span class="s">1</span> }] }</pre>
           </div>
         </article>
 
@@ -416,7 +416,7 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
 
   /* ---------- other projects grid ---------- */
   var OTHERS = [
-    {t:'Brief, AI notes SaaS', d:'Turns messy notes into a summary, action items and decisions. Gemini with a JSON response schema, daily quotas and an offline fallback.', tech:['React','LLM','Serverless'], live:'ai-saas'},
+    {t:'Brief, meeting notes', d:'Extract action items, decisions and questions in your browser. Check off tasks and export the list as Markdown.', tech:['React','JavaScript','Vitest'], live:'ai-saas'},
     {t:'Nook storefront', d:'E-commerce frontend with filters, a cart drawer and a validated checkout. Cart logic in cents, unit tested.', tech:['React','useReducer','Vitest'], live:'storefront'},
     {t:'Reel show finder', d:'Search TV shows, browse seasons and cast, keep a watchlist. Custom hooks and cancelled stale requests.', tech:['React','REST API','Hooks'], live:'show-finder'},
     {t:'Penny expense tracker', d:'Monthly budgets, SVG charts without a library and CSV export. Money stored in paise to avoid float errors.', tech:['JavaScript','SVG'], live:'expense-tracker'},
@@ -478,7 +478,7 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
     });
   });
 
-  
+
 const toggle=document.querySelector('#menu'),mainnav=document.querySelector('#mainnav');
 function menuOpen(on){mainnav.classList.toggle('open',on);toggle.setAttribute('aria-expanded',String(on));toggle.textContent=on?'× Close':'☰ Menu'}
 toggle.onclick=()=>menuOpen(!mainnav.classList.contains('open'));
