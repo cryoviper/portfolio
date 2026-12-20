@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0E1013">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Praveen Sinwar · Frontend Developer">
-<meta property="og:description" content="Frontend developer. Projects with live demos: a DSA visualizer, a Node.js API, a streaming AI chat and a PDF search engine.">
+<meta property="og:description" content="Frontend developer. Featured projects include a Node.js URL shortener API and a PDF search engine.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E1013'/%3E%3Crect x='3.5' y='3.5' width='25' height='25' rx='6' fill='none' stroke='%23333740'/%3E%3Ctext x='16' y='21' font-family='ui-monospace,Menlo,monospace' font-weight='700' font-size='13' text-anchor='middle' fill='%23F2A33A'%3Eps%3C/text%3E%3C/svg%3E">
 <title>Praveen Sinwar · Frontend Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -275,7 +275,7 @@ footer a:hover{color:var(--ink)}
       <div class="about">
         <div>
           <p>Hi, I'm Praveen. I got into web development by building sites for real clients, and in <b>January 2025</b> I started my own small studio, <a href="https://xyron.studio" target="_blank" rel="noopener">Xyron Studio</a>. Talking to clients and shipping on deadlines taught me a lot about what actually matters in software.</p>
-          <p>These days I'm going deeper on fundamentals: data structures, testing, and how things work under the hood. My recent projects include a <b>sorting and pathfinding visualizer</b>, a <b>REST API with analytics</b>, and a <b>search engine for PDFs</b> written from scratch.</p>
+          <p>These days I'm going deeper on fundamentals: data structures, testing, and how things work under the hood. My recent projects include a <b>REST API with analytics</b> and a <b>search engine for PDFs</b> written from scratch.</p>
           <p>I'm a first-year BCA student at MDSU Ajmer, and I hold the <b>Google UX Design</b> and <b>Meta Front-End Developer</b> certificates.</p>
         </div>
         <div class="stack">
@@ -316,7 +316,7 @@ footer a:hover{color:var(--ink)}
             <h3>ML &amp; Integration <span>@ AI-Tourism Hackathon</span></h3>
             <p class="when">Oct 2026 · Graphic Era University, Dehradun</p>
             <ul>
-              <li>Built KitchenSathi, a demand forecasting tool for hotel and resort kitchens, in a team of four.</li>
+              <li>Worked on a four-person team at the AI-Tourism Hackathon.</li>
               <li>Owned the dataset, a baseline vs XGBoost forecast, and connecting the model to the backend.</li>
               <li>After mentor feedback, we talked to resorts directly and switched from synthetic to real data.</li>
             </ul>
@@ -342,36 +342,6 @@ footer a:hover{color:var(--ink)}
         <article class="fp">
           <div>
             <p class="over">Featured project</p>
-            <h3><a href="https://cryoviper.github.io/dsa-visualizer/" target="_blank" rel="noopener">Algo Lab, a DSA visualizer</a></h3>
-            <p class="desc">Watch 6 sorting and 5 pathfinding algorithms run step by step. Each sort is a generator that yields its steps, so the animation code never touches the algorithm. Draw walls and weights, generate mazes, and compare how A* and Dijkstra explore.</p>
-            <ul class="tech"><li>JavaScript</li><li>Generators</li><li>Binary heap</li><li>node:test · 42 tests</li></ul>
-            <div class="links">
-              <a class="live" href="https://cryoviper.github.io/dsa-visualizer/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-              <a href="https://github.com/cryoviper/dsa-visualizer" target="_blank" rel="noopener">Source</a>
-            </div>
-          </div>
-          <div class="code">
-            <div class="code-top"><i></i><i></i><i></i><span>js/sorting.js</span></div>
-<pre><span class="k">export function*</span> <span class="f">insertion</span>(a) {
-  <span class="k">for</span> (<span class="k">let</span> i = <span class="s">1</span>; i &lt; a.length; i++) {
-    <span class="k">let</span> j = i;
-    <span class="k">while</span> (j &gt; <span class="s">0</span>) {
-      <span class="k">yield</span> { t: <span class="s">"cmp"</span>, i: j - <span class="s">1</span>, j };
-      <span class="k">if</span> (a[j - <span class="s">1</span>] &lt;= a[j]) <span class="k">break</span>;
-      [a[j - <span class="s">1</span>], a[j]] = [a[j], a[j - <span class="s">1</span>]];
-      <span class="k">yield</span> { t: <span class="s">"swap"</span>, i: j - <span class="s">1</span>, j };
-      j--;
-    }
-  }
-}
-<span class="c">$ npm test</span>
-<span class="ok"># pass 42</span>  <span class="c"># fail 0</span></pre>
-          </div>
-        </article>
-
-        <article class="fp">
-          <div>
-            <p class="over">Featured project</p>
             <h3><a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener">Snip, a URL shortener API</a></h3>
             <p class="desc">A REST API in Node.js and Express with SQLite. Custom aliases, QR codes and click analytics by day, referrer and device. Built with abuse in mind: rate limits, only http(s) links, prepared statements, and delete tokens stored as hashes.</p>
             <ul class="tech"><li>Node.js</li><li>Express</li><li>SQLite</li><li>Supertest · 11 tests</li><li>Docker</li></ul>
@@ -390,31 +360,6 @@ footer a:hover{color:var(--ink)}
 
 <span class="c">$</span> curl /api/links/praveen
 { <span class="s">"clicks"</span>: <span class="s">128</span>, <span class="s">"devices"</span>: [{ <span class="s">"name"</span>: <span class="s">"Mobile"</span>, <span class="s">"n"</span>: <span class="s">81</span> }] }</pre>
-          </div>
-        </article>
-
-        <article class="fp">
-          <div>
-            <p class="over">Featured project</p>
-            <h3><a href="https://cryoviper.github.io/ai-chat-ui/" target="_blank" rel="noopener">Lumen, a streaming AI chat</a></h3>
-            <p class="desc">A chat app where answers stream in word by word. The API key lives in a serverless function that validates input and rate-limits, never in the browser. Markdown is rendered as React elements, so model output can't inject HTML.</p>
-            <ul class="tech"><li>React</li><li>Netlify Functions</li><li>Gemini API</li><li>Vitest</li></ul>
-            <div class="links">
-              <a class="live" href="https://cryoviper.github.io/ai-chat-ui/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-              <a href="https://github.com/cryoviper/ai-chat-ui" target="_blank" rel="noopener">Source</a>
-            </div>
-          </div>
-          <div class="code">
-            <div class="code-top"><i></i><i></i><i></i><span>src/api.js</span></div>
-<pre><span class="k">const</span> reader = res.body.<span class="f">getReader</span>();
-<span class="k">const</span> decoder = <span class="k">new</span> <span class="f">TextDecoder</span>();
-<span class="k">let</span> full = <span class="s">""</span>;
-<span class="k">for</span> (;;) {
-  <span class="k">const</span> { value, done } = <span class="k">await</span> reader.<span class="f">read</span>();
-  <span class="k">if</span> (done) <span class="k">break</span>;
-  full += decoder.<span class="f">decode</span>(value, { stream: <span class="s">true</span> });
-  <span class="f">onToken</span>(full); <span class="c">// re-render as text streams in</span>
-}</pre>
           </div>
         </article>
 
@@ -493,11 +438,8 @@ footer a:hover{color:var(--ink)}
     {t:'Nook storefront', d:'E-commerce frontend with filters, a cart drawer and a validated checkout. Cart logic in cents, unit tested.', tech:['React','useReducer','Vitest'], live:'storefront'},
     {t:'Fitcheck resume analyzer', d:'Scores a resume against a job post and lists missing skills. Reads PDFs in the browser, no uploads.', tech:['JavaScript','PDF.js','Tests'], live:'resume-analyzer'},
     {t:'Reel show finder', d:'Search TV shows, browse seasons and cast, keep a watchlist. Custom hooks and cancelled stale requests.', tech:['React','REST API','Hooks'], live:'show-finder'},
-    {t:'Streak habit tracker', d:'Streaks and a GitHub-style heatmap. Streak logic is pure functions with 12 tests, leap years included.', tech:['React','Vitest'], live:'habit-tracker'},
-    {t:'Flow kanban board', d:'Drag and drop built from scratch with Pointer Events, so it works on touch. Keyboard moves and undo.', tech:['JavaScript','Pointer Events'], live:'kanban-board'},
     {t:'Penny expense tracker', d:'Monthly budgets, SVG charts without a library and CSV export. Money stored in paise to avoid float errors.', tech:['JavaScript','SVG'], live:'expense-tracker'},
-    {t:'Nimbus weather', d:'Accessible city autocomplete, geolocation, hourly and 7-day forecasts in the city’s own timezone.', tech:['JavaScript','REST API'], live:'weather-app'},
-    {t:'KitchenSathi', d:'Hackathon team project: demand forecasting for hotel kitchens. I did the ML model and integration.', tech:['Python','XGBoost'], live:null}
+    {t:'Nimbus weather', d:'Accessible city autocomplete, geolocation, hourly and 7-day forecasts in the city’s own timezone.', tech:['JavaScript','REST API'], live:'weather-app'}
   ];
   var ext = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>';
   var ghi = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>';
