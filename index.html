@@ -228,6 +228,92 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
 .shot{display:block;text-decoration:none}.shot img{width:100%;display:block}.shot span{display:flex;justify-content:space-between;padding:12px 15px;font:12px/1.5 var(--mono);gap:10px;color:var(--mute)}.shot b{color:var(--accent);font-weight:500}
 .btn:disabled{opacity:.65;cursor:default}.when,.hint,.stack h3{color:#acaeae!important}
 @media(max-width:740px){#menu{display:block;background:none;color:var(--ink);border:1px solid var(--line-2);padding:10px 14px;border-radius:9px;margin-left:auto;font:14px var(--mono)}.nav nav{display:none}.nav nav.open{display:block;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 18px}.nav nav.open ul{display:grid}.nav ul a{width:100%}.sec-head{display:block}.sec-head .mono{display:block;margin-bottom:6px}.tabs button{white-space:normal;font-size:12px;padding:10px 5px;text-align:center;flex:1}.tabs{overflow:visible}.ctas .btn{padding-inline:13px}.reach{margin:8px 0}.shot span{font-size:11px}.exp{grid-template-columns:1fr}.tabs{flex-direction:row;border:0}.tabs button{border-left:0;border-bottom:2px solid transparent}.tabs button[aria-selected=true]{border-color:var(--accent)}}
+
+:root{--bg:#11121e;--bg-2:#191b2e;--panel:#1b1d32;--line:#30324d;--line-2:#454867;--ink:#f2efff;--mute:#c1c1da;--dim:#a7abc9;--accent:#c5afff;--ok:#85efcd;--fn:#95cfff;--kw:#f9accc;--str:#95e6bf}
+.nav{background:#10111eed;border-bottom:1px solid #ffffff14}
+.nav .wrap{min-height:66px}.wrap{max-width:1190px}.logo b{background:#c8b6ff;color:#17152a;width:35px;font-weight:800}.logo span{color:#e1d8fe}.gh{border-radius:24px}
+#clock{color:var(--ok);font:12px var(--mono);white-space:nowrap}
+.nav ul a{padding:0 10px}.nav ul a::before{color:var(--accent)}
+.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 53%,#52438788,transparent 55%),linear-gradient(#151628,#211f3c 55%,#554676 92%);padding-block:clamp(52px,6vw,94px) clamp(142px,14vw,232px)}
+#land{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated}
+.status{background:#162b36;border:1px solid #67ffdc38;color:#a6f3db}
+.hero h1{font-size:clamp(68px,6.5vw,94px);font-weight:600;letter-spacing:-.067em;line-height:.99;margin:20px 0}
+.hero h1 span{display:block;color:var(--accent)}.hero h1 span:after{content:".";color:var(--ok)}
+.role{font-size:clamp(18px,1.6vw,23px);color:var(--mute)}.lede{max-width:42ch;margin:16px 0 0;font-size:17px;color:#d4d2e9}
+.ctas{align-items:center}.btn{border-radius:12px;background:#1a1931ca}.btn.primary{background:var(--accent);border-color:var(--accent);color:#18152b}.btn.primary:hover{background:var(--ok);border-color:var(--ok)}.reach{color:#ede6ff}
+.desk{min-width:0;position:relative}.stage{aspect-ratio:1.95}.stage canvas{filter:drop-shadow(0 20px 24px #08092073)}
+.term{margin:12px auto 0;border:1px solid #a59bd66b;border-radius:15px;box-shadow:0 14px 40px #0c082d55;background:#111221ee;max-width:100%;padding:0 0 13px;position:relative}
+.term .bar{position:static;display:flex;align-items:center;padding:10px 15px;background:#24243c;border-radius:15px 15px 0 0;margin-bottom:12px;border-bottom:1px solid #ffffff0d}
+.term .bar i{background:#ffa5be}.term .bar i+i{background:#ffd596}.term .bar i+i+i{background:#88e5c8}
+.bar span{font-size:12px;color:#bcb9d7;margin:auto;padding-right:40px}.term .line{padding:0 18px;font-size:14px;min-height:22px}
+.term .out{color:#cec6ee;font-size:13px}.hint{display:none}
+#cat{border:0;background:none;padding:0;position:absolute;bottom:calc(100% - 5px);right:16px;width:92px;color:var(--ink);z-index:5}
+#cat svg{display:block;width:100%;overflow:visible}#cat:hover svg,#cat.pet svg{transform:translateY(-5px)}#cat svg{transition:transform .19s}
+.eye{transform-origin:center;transform-box:fill-box;animation:blinkcat 5s infinite}.pet .eye{animation:none;transform:scaleY(.22)}
+@keyframes blinkcat{0%,43%,48%,100%{transform:scaleY(1)}45%,46%{transform:scaleY(.1)}}
+.tail{transform-origin:23px 17px;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(13deg)}}
+.shortcuts{display:flex;gap:7px;align-items:center;margin-top:13px;flex-wrap:wrap;font:12px var(--mono);color:#eee6ff}
+.shortcuts button{font:inherit;color:#f4edff;background:#22203cde;border:1px solid #b9aaff55;padding:7px 11px;border-radius:9px}
+.shortcuts button:hover{background:#55477e}
+.shortcuts span{margin-right:3px}.shortcuts button:last-child{margin-left:auto;color:#a1f5dc}
+#about{border-top:0;padding-top:46px}.sec-head .mono,.fp .over,.stack li:before{color:var(--ok)}.creds a{color:#ddd0ff}
+@media(pointer:fine){
+body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='30'%3E%3Cpath d='M3 2L23 16L14 17L10 26Z' fill='%23cbb1ff' stroke='%23141328' stroke-width='2'/%3E%3Cpath d='M20 2V10M16 6H24' stroke='%239affda' stroke-width='2'/%3E%3C/svg%3E") 3 2,auto}
+a,button,.tabs button,.stage canvas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M13 1L16 10L25 13L16 16L13 25L10 16L1 13L10 10Z' fill='%2385efcd' stroke='%23141328' stroke-width='2'/%3E%3C/svg%3E") 13 13,pointer}}
+@media(max-width:1060px){#clock{display:none}.shortcuts span{display:none}}
+@media(max-width:960px){.hero-grid{max-width:640px;gap:10px}.hero h1 span{display:inline}.hero h1{font-size:clamp(40px,9vw,66px)}.lede{max-width:55ch}.hero{padding-top:42px}.desk{width:100%}.stage{aspect-ratio:2.24}.stage canvas{transform:translateY(-8px)}}
+@media(max-width:740px){.nav .wrap{min-height:58px}.nav nav.open{background:#18192e}.hero{padding:30px 0 106px}.hero h1{margin:16px 0;letter-spacing:-.06em;font-size:clamp(34px,10.6vw,63px)}.lede{font-size:15px;line-height:1.55;margin-top:12px}.status{font-size:11px}.ctas{margin-top:17px;gap:8px}.hero .reach{display:none}.hero .btn{font-size:13px}.hero-grid{gap:0}.stage{aspect-ratio:2}.term{margin-top:13px}.term .line{padding:0 12px;font-size:12px}.term .out{font-size:11.5px}.bar span{font-size:11px}.shortcuts{gap:5px;font-size:11px}.shortcuts button{padding:6px 8px;min-height:42px}#cat{width:72px;right:10px}.role{font-size:17px}.nav ul a{display:flex}.sec{padding-block:48px}.nav ul a:before{margin-right:5px}}
+@media(max-width:370px){.shortcuts button{padding:5px}.hero .btn{font-size:12px;padding-inline:10px}.shortcuts{font-size:10px}.hero .wrap{padding-inline:15px}}
+@media(prefers-reduced-motion:reduce){.eye,.tail{animation:none}#cat svg{transition:none}}
+
+.fp .links .live{border-color:#c5afff77;background:#c5afff10}
+.pane{background:linear-gradient(130deg,#22243e,#17192b 70%);scroll-margin-top:110px;box-shadow:0 20px 48px -24px #030411}
+.pane .bar{display:flex;align-items:center;gap:7px;background:#2b2c46;border-bottom:1px solid var(--line-2);padding:13px 18px;font:12px var(--mono);color:#e2dcff}
+.pane .bar i{width:9px;height:9px;background:#fb9aaa;border-radius:100%}
+.pane .bar i+i{background:#f5cb87}.pane .bar i:last-child{background:var(--ok);margin-right:10px}
+.inner{padding:clamp(16px,2vw,28px);font-size:16px}
+.inner b{font-size:19px;letter-spacing:-.5px}
+.inner small,.inner label,#terms,#result{display:block;font:13px/1.65 var(--mono);color:var(--mute)}
+.summary{display:flex;align-items:center;gap:20px}
+.meter{flex:none;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#20223a 59%,transparent 61%),conic-gradient(var(--ok) 69%,#3b3d59 0);width:94px;height:94px;border-radius:50%;font:11px var(--mono);color:var(--mute)}
+.meter strong{font:600 30px var(--f);color:var(--ink)}
+.toggle{display:flex;gap:16px;border-bottom:1px solid var(--line-2);margin:12px 0 16px}
+.inner button{border:0;font:600 14px var(--f);cursor:pointer;color:var(--mute);background:none;min-height:44px;padding:0 2px}
+.toggle button[aria-pressed=true],.toggle button:hover{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#terms{min-height:65px;color:#e0dcff}
+#quote{border-left:3px solid var(--ok);margin:12px 0;padding-left:16px;min-height:3.2em}
+#pageNo,#result a{color:var(--ok)}
+#shorten{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+#shorten label:first-child{grid-column:1/-1}
+#shorten label{min-width:0}
+#shorten input{display:block;margin-top:5px;width:100%;background:#111321;border:1px solid var(--line-2);border-radius:7px;color:var(--ink);font:15px var(--mono);padding:0 12px;height:44px}
+#shorten button{padding:0 16px;background:var(--accent);color:#15152a;border-radius:7px}
+#shorten button:hover{background:#ded0ff}
+#result{margin-top:16px;overflow-wrap:anywhere}
+#others{display:block;border-top:1px solid var(--line-2)}
+#others .op{display:grid;grid-template-columns:1fr 2fr 1fr auto;align-items:center;gap:20px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:22px 12px;background:none;transform:none}
+#others .op:hover{background:#c5afff08}
+#others .op-top{grid-column:4;grid-row:1}
+#others svg.folder{display:none}
+#others h4 a:hover{color:var(--ok)}
+@media(max-width:850px){#others .op{grid-template-columns:1fr auto;gap:5px}#others .op-top{grid-column:2}#others p,#others .tech{grid-column:1/-1}#shorten input{font-size:16px}}
+@media(max-width:480px){#shorten{grid-template-columns:1fr}.toggle{gap:12px}.inner button{font-size:13px}.summary{gap:12px}.meter{width:76px;height:76px}.inner b{font-size:17px}.inner small,#terms{font-size:12px}.pane .bar{font-size:11px;padding-inline:12px}}
+
+.fp .sample{color:var(--accent)}
+
+.fp{--tint:#8de6bb}.fp:nth-child(2){--tint:#c6f882}.fp:nth-child(3){--tint:#a8ccff}
+.fp .pane{border-color:color-mix(in srgb,var(--tint) 40%,#22253b);background:linear-gradient(135deg,color-mix(in srgb,var(--tint) 13%,#17182b),#16182a 96%)}
+.fp .pane .bar{background:var(--tint);color:#142032;font-weight:600}
+.fp .bar i{background:#17243680}.fp .bar i+i{background:#17243650}.fp .bar i:last-child{background:#17243630}
+#shorten button{background:#c6f882}
+#pageNo{color:#a8ccff}#quote{border-color:#a8ccff}
+.build{margin-top:16px;font-size:14px;color:var(--mute);max-width:55ch}
+.build summary,.extras summary{cursor:pointer;color:var(--ink);padding:8px 0;font:13px var(--mono)}
+.build summary:hover,.extras summary:hover{color:var(--accent)}
+.build p{margin:5px 0;line-height:1.65}
+.extras{margin-top:48px;border-top:1px solid var(--line)}
+.extras summary{padding:22px 0;font-size:16px}
 </style>
 </head>
 <body>
@@ -235,7 +321,7 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Praveen Sinwar, back to top"><b>ps</b><span>praveen sinwar</span></a>
+    <a class="logo" href="#top" aria-label="Praveen Sinwar, back to top"><b>❯_</b><span>praveen@jaipur</span></a>
     <button id="menu" aria-controls="mainnav" aria-expanded="false">☰ Menu</button><nav id="mainnav" aria-label="Main">
       <ul>
         <li><a href="#about">about</a></li>
@@ -244,7 +330,7 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
         <li><a href="#contact">contact</a></li>
       </ul>
     </nav>
-    <a class="gh" href="https://github.com/cryoviper" target="_blank" rel="noopener">
+    <time id="clock"></time><a class="gh" href="https://github.com/cryoviper" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       GitHub
     </a>
@@ -253,12 +339,12 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
 
 <main id="main">
   <section class="hero" id="top" aria-label="Intro">
-    <div class="wrap hero-grid">
+    <canvas id="land" aria-hidden="true"></canvas><div class="wrap hero-grid">
       <div>
         <span class="status"><i></i>open to remote frontend roles</span>
-        <h1>Praveen Sinwar</h1>
+        <h1>Praveen <span>Sinwar</span></h1>
         <p class="role"><b>Frontend developer</b> in Jaipur, India.</p>
-        <p class="lede">I build web apps with <b>React and JavaScript</b>. My latest projects help people compare a résumé with a job opening, search a PDF and track clicks on short links.</p>
+        <p class="lede">I build web apps with <b>React and JavaScript</b>. Explore my résumé analyzer, PDF search engine and URL shortener.</p>
         <div class="ctas">
           <a class="btn primary" href="#projects">See my projects</a>
           <a class="btn" download="Praveen-Sinwar.pdf" href="Praveen-Sinwar.pdf">Résumé ↓</a><a class="reach" href="#contact">Get in touch ↗</a>
@@ -266,14 +352,21 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
       </div>
       <div class="desk">
         <div class="stage" id="stage">
-          <div class="fallback">loading keyboard…</div>
+          <div class="fallback">Type a command or use the shortcuts below.</div>
         </div>
         <div class="term" id="term" aria-live="polite">
-          <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button id="cat" type="button" title="Pet Pixel" aria-label="Pet Pixel the cat"><svg viewBox="0 0 33 22" shape-rendering="crispEdges" aria-hidden="true">
+<g class="tail"><path fill="#171629" d="M19 17H26V14H28V9H27V6H30V7H32V15H30V18H27V20H19Z"/><path fill="#f0d7c3" d="M27 6H30V7H32V10H28V9H27Z"/></g>
+<path fill="#171629" stroke="#b9a3f2" stroke-width=".7" d="M3 4H5V5H7V7H14V5H16V4H18V11H20V13H23V15H25V19H23V20H4V19H2V17H1V10H3Z"/>
+<path fill="#a78eee" d="M4 6H5V7H6V8H4ZM15 8V7H16V6H17V8Z"/>
+<path fill="#f6e8e5" d="M7 15H9V14H12V15H14V17H12V18H9V17H7ZM4 19H8V21H4ZM14 19H18V21H14Z"/>
+<path class="eye" fill="#ffdb8d" d="M5 11H7V14H5ZM14 11H16V14H14Z"/>
+<path fill="#ff96af" d="M10 14H11V15H10ZM3 14H5V15H3ZM16 14H18V15H16Z"/>
+<path fill="#83eacc" d="M6 17H15V18H6ZM16 16H19V17H16Z"/></svg></button><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>~/portfolio</span></div>
           <div class="line"><span class="ps">praveen</span>@<span class="path">jaipur</span>:~$ <span id="typed"></span><span class="caret" aria-hidden="true"></span></div>
           <div class="line out" id="out"></div>
         </div>
-        <p class="hint" id="hint">type on your keyboard, or try <kbd>projects</kbd> <kbd>⏎</kbd></p>
+        <div class="shortcuts"><span>Run</span><button data-run="projects">projects ↵</button><button data-run="contact">contact ↵</button><button data-run="help">help</button><button data-run="cat">cat ฅ</button></div><p class="hint" id="hint">type on your keyboard, or try <kbd>projects</kbd> <kbd>⏎</kbd></p>
       </div>
     </div>
   </section>
@@ -338,48 +431,37 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
     <div class="wrap">
       <div class="sec-head"><span class="mono">~/projects</span><h2 id="proj-h">Selected Projects</h2></div>
 
-      <div class="feat"><article class="fp"><div><p class="over">01 / Résumé analyzer</p><h3><a href="https://cryoviper.github.io/resume-analyzer/">Fitcheck</a></h3><p class="desc">Compare a résumé with a job description to find missing skills and weak bullet points. The PDF stays in your browser.</p><p class="sample">Recognizes 90+ skills, including aliases such as ReactJS for React.</p><ul class="tech"><li>JavaScript</li><li>PDF.js</li><li>Tests</li></ul><div class="links"><a class="live" href="https://cryoviper.github.io/resume-analyzer/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/cryoviper/resume-analyzer" target="_blank" rel="noopener">Source</a></div></div><a class="code shot" href="https://cryoviper.github.io/resume-analyzer/" target="_blank" rel="noopener"><img alt="Fitcheck · Sample results" src="fitcheck.jpg"><span>Fitcheck · Sample results <b>Open demo ↗</b></span></a></article>
+      <div class="feat"><article class="fp"><div><p class="over">01 / Résumé analyzer</p><h3><a href="https://cryoviper.github.io/resume-analyzer/">Fitcheck</a></h3><p class="desc">Compare a résumé with a job description to find missing skills and weak bullet points. The PDF stays in your browser.</p><p class="sample">Recognizes 90+ skills, including aliases such as ReactJS for React.</p><ul class="tech"><li>JavaScript</li><li>PDF.js</li><li>Tests</li></ul><div class="links"><a class="live" href="https://cryoviper.github.io/resume-analyzer/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/cryoviper/resume-analyzer" target="_blank" rel="noopener">Source</a></div><details class="build"><summary>How the score works</summary><p>Fitcheck treats ReactJS and React as the same skill before comparing the two lists. With a job post, keyword overlap contributes up to 40 points. Structure and writing account for the rest. Use this as an editing checklist. It can’t predict hiring decisions.</p></details></div><div class="code pane" ><div class="bar"><i></i><i></i><i></i>~/fitcheck / sample report</div><div class="inner"><div class="summary"><div class="meter"><strong>69</strong> / 100</div><div><b>Résumé score</b><small>8 of 18 job skills found</small></div></div><div class="toggle" id="skills"><button aria-pressed="true">Matched · 8</button><button aria-pressed="false">Missing · 10</button></div><div id="terms" aria-live="polite"></div></div></div></article>
         <article class="fp">
           <div>
             <p class="over">02 / URL shortener API</p>
-            <h3><a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener">Snip</a></h3>
-            <p class="desc">A REST API in Node.js and Express with SQLite. Custom aliases, QR codes and click analytics by day, referrer and device. Built with abuse in mind: rate limits, only http(s) links, prepared statements, and delete tokens stored as hashes.</p>
+            <h3><a href="https://snip-url-shortener-zcxu.onrender.com/" target="_blank" rel="noopener">Snip</a></h3>
+            <p class="desc">Shorten a URL, generate a QR code and see which sites send visitors. The API records clicks by day, referrer and device. The free demo may take a minute to wake up. Links are temporary.</p>
             <ul class="tech"><li>Node.js</li><li>Express</li><li>SQLite</li><li>12 API &amp; unit tests</li><li>Docker</li></ul>
             <div class="links">
-              <a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener">Source <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-            </div>
+              <a class="live" href="https://snip-url-shortener-zcxu.onrender.com/" target="_blank" rel="noopener">Live demo ↗</a> <a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener">Source <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+            </div><details class="build"><summary>What happens after a click</summary><p>Snip looks up the alias in SQLite, logs the visit and returns a 302 redirect. A permanent redirect could let browsers bypass the server on later visits and undercount clicks. Repeat visits and bots can still inflate the total.</p></details>
           </div>
-          <div class="code">
-            <div class="code-top"><i></i><i></i><i></i><span>local API example · abbreviated</span></div>
-<pre><span class="c">$</span> curl http://localhost:3000/api/links \
-  --json <span class="s">'{"url":"github.com/cryoviper","slug":"praveen"}'</span>
-<span class="ok">201</span> { <span class="s">"short"</span>: <span class="s">"http://localhost:3000/praveen"</span>, <span class="s">"token"</span>: <span class="s">"…"</span> }
-
-<span class="c">$</span> curl -I http://localhost:3000/praveen
-<span class="ok">302</span> Location: https://github.com/cryoviper
-
-<span class="c">$</span> curl http://localhost:3000/api/links/praveen
-{ <span class="s">"clicks"</span>: <span class="s">1</span>, <span class="s">"devices"</span>: [{ <span class="s">"name"</span>: <span class="s">"Desktop"</span>, <span class="s">"n"</span>: <span class="s">1</span> }] }</pre>
-          </div>
+          <div class="code pane" id="snip" tabindex="-1"><div class="bar"><i></i><i></i><i></i>~/snip / browser demo</div><div class="inner"><form id="shorten"><label>Destination<input name="dest" required maxlength="2048" value="https://github.com/cryoviper"></label><label>Custom alias<input name="slug" required maxlength="32" value="praveen"></label><button>Create alias →</button></form><div id="result" role="status">Try an alias in this tab. Links aren’t public.</div></div></div>
         </article>
 
         <article class="fp">
           <div>
             <p class="over">03 / PDF search</p>
             <h3><a href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener">Askdoc</a></h3>
-            <p class="desc">Open a PDF and ask questions in plain English. Answers come with the page number and the sentence highlighted. It's a small search engine written from scratch: chunking, stemming and BM25 ranking, all in the browser.</p>
+            <p class="desc">Ask a question and jump to the exact sentence in a PDF. I split the text into passages and rank them with BM25, so you can check each answer against the original page.</p>
             <ul class="tech"><li>JavaScript</li><li>PDF.js</li><li>BM25</li><li>8 tests</li></ul>
             <div class="links">
               <a class="live" href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
               <a href="https://github.com/cryoviper/pdf-qa" target="_blank" rel="noopener">Source</a>
-            </div>
+            </div><details class="build"><summary>Why answers have page numbers</summary><p>Askdoc splits pages into passages and keeps their page numbers. BM25 ranks passages by how well their words match the question. The reader highlights the original quote so you can check the context. Paraphrases with no shared keywords can miss the right page.</p></details>
           </div>
-          <a class="code shot" href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener"><img alt="Askdoc · Sample handbook" src="askdoc.jpg"><span>Askdoc · Sample handbook <b>Open demo ↗</b></span></a>
+          <div class="code pane" ><div class="bar"><i></i><i></i><i></i>~/askdoc / sample.pdf</div><div class="inner"><b>Northwind Remote Handbook</b><div class="toggle" id="topics"><button aria-pressed="true">Hours</button><button aria-pressed="false">Leave</button><button aria-pressed="false">Equipment</button></div><div aria-live="polite"><small id="question"></small><blockquote id="quote"></blockquote><small id="pageNo"></small></div></div></div>
         </article>
       </div>
 
-      <h3 class="others-h">More projects</h3>
-      <div class="grid" id="others"></div>
+      <details class="extras"><summary>Five more projects</summary>
+      <div class="grid" id="others"></div></details>
 
       <div class="client">
         <h3>Client work</h3>
@@ -416,8 +498,8 @@ small,.sample{color:#efb975;font:12px/1.6 var(--mono)}.sample{border-left:2px so
 
   /* ---------- other projects grid ---------- */
   var OTHERS = [
-    {t:'Brief, meeting notes', d:'Extract action items, decisions and questions in your browser. Check off tasks and export the list as Markdown.', tech:['React','JavaScript','Vitest'], live:'ai-saas'},
     {t:'Nook storefront', d:'E-commerce frontend with filters, a cart drawer and a validated checkout. Cart logic in cents, unit tested.', tech:['React','useReducer','Vitest'], live:'storefront'},
+    {t:'Brief meeting notes', d:'Extract action items, decisions and questions in your browser. Check off tasks and export the list as Markdown.', tech:['React','JavaScript','Vitest'], live:'ai-saas'},
     {t:'Reel show finder', d:'Search TV shows, browse seasons and cast, keep a watchlist. Custom hooks and cancelled stale requests.', tech:['React','REST API','Hooks'], live:'show-finder'},
     {t:'Penny expense tracker', d:'Monthly budgets, SVG charts without a library and CSV export. Money stored in paise to avoid float errors.', tech:['JavaScript','SVG'], live:'expense-tracker'},
     {t:'Nimbus weather', d:'Accessible city autocomplete, geolocation, hourly and 7-day forecasts in the city’s own timezone.', tech:['JavaScript','REST API'], live:'weather-app'}
@@ -489,14 +571,14 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
   var typedEl = document.getElementById('typed'), outEl = document.getElementById('out');
   var buffer = '';
   var COMMANDS = {
-    help: 'commands: about, experience, projects, contact, github, clear',
+    help: 'about · experience · projects · contact · github · ls · whoami · cat · clear',
     about: '→ jumping to about', experience: '→ jumping to experience', projects: '→ jumping to projects', contact: '→ jumping to contact',
     github: '→ opening github.com/cryoviper', ls: 'about  experience  projects  contact', whoami: 'praveen, frontend developer', clear: ''
   };
   function setTyped(t){ buffer = t.slice(-36); typedEl.textContent = buffer; }
   function run(cmd){
     cmd = cmd.trim().toLowerCase();
-    if (!cmd) return;
+    if (!cmd) return; if(cmd==='cat'){pet();return;}
     var res = COMMANDS.hasOwnProperty(cmd) ? COMMANDS[cmd] : ('command not found: ' + cmd + '. try "help"');
     outEl.textContent = res;
     if (/^(about|experience|projects|contact)$/.test(cmd)) setTimeout(function(){ document.getElementById(cmd).scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); }, 350);
@@ -508,12 +590,65 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
   var press = function(){}, release = function(){};
   var userTyped = false;
 
-  function isTypingInField(e){ var t = e.target; return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); }
+const land=document.querySelector('#land');
+function paint(){
+ const w=land.width=Math.floor(land.clientWidth/2),h=land.height=Math.floor(land.clientHeight/2),ctx=land.getContext('2d');
+ let seed=8321;
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ const rect=(x,y,a,b,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(a),Math.round(b))};
+ for(let i=0;i<w*h/1250;i++){
+  let x=rand()*w,y=rand()*h*.9;
+  if(x>w*.04&&x<w*.47&&y>h*.09&&y<h*.72)continue;
+  let color=['#fff8de80','#c5c6ff55','#f6d2fe88'][i%3];
+  rect(x,y,1,1,color);
+  if(i%12===0){rect(x-2,y,5,1,color);rect(x,y-2,1,5,color)}
+ }
+ let m=w*.88,my=w<380?22:35,r=w<380?9:17;
+ let g=ctx.createRadialGradient(m,my,r/2,m,my,r*3.2);g.addColorStop(0,'#ffce9255');g.addColorStop(1,'#ffce9200');rect(m-r*4,my-r*4,r*8,r*8,g);
+ for(let y=-r;y<=r;y++) for(let x=-r;x<=r;x++)if(x*x+y*y<r*r&&(x-r*.42)**2+(y+r*.33)**2>r*r*.82)rect(m+x,my+y,1,1,'#ffe0b2');
+ const height=Math.min(w*.18,h*(w<380?.16:.29));
+ function ridge(i,tint){
+  let drift=0;
+  for(let x=0;x<w;x++){
+    drift=drift*.87+(rand()-.5)*3;
+    let y=h-height*(.41-i*.118+.15*Math.sin(10*x/w+i*2)+.09*Math.cos(29*x/w-i)+.046*Math.sin(x*.14)+.43*Math.pow(Math.abs(2*x/w-1),3))+drift;
+    rect(x,y,1,h,tint);
+    if(i>0&&rand()<.18){
+      let t=height*(.04+.15*rand())*(i===3?1.6:1);
+      rect(x,y-t,1,t+5,tint);
+      for(let j=1;j<t;j++){let f=Math.floor(.23*j*(.72+.3*Math.cos(j*1.4)));rect(x-f,y-t+j,1+2*f,1,tint)}
+    }
+  }
+ }
+ ;['#49406d','#342e54','#22213d','#11121e'].forEach((t,i)=>ridge(i,t));
+ const grad=ctx.createLinearGradient(0,h-height*.19,0,h);grad.addColorStop(0,'#11121e00');grad.addColorStop(1,'#11121e');rect(0,h-height*.19,w,height*.19+1,grad)
+}
+new ResizeObserver(paint).observe(land);paint();
+const clock=document.querySelector('#clock');
+function tick(){clock.textContent='◷ '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})+' IST'}
+tick();setInterval(tick,15000);
+const cat=document.querySelector('#cat');
+let count=0;
+function pet(){
+ cat.classList.add('pet');setTimeout(()=>cat.classList.remove('pet'),540);
+ outEl.textContent=['Mrrp! I’m Pixel. Try typing help.','Purr… you found my favorite spot.','Keyboard inspector on duty. ฅ^•ﻌ•^ฅ'][count++%3]
+}
+function takeControl(){
+ if(!userTyped){userTyped=true;clearTimeout(demoTimer);setTyped('');outEl.textContent=''}
+}
+cat.onclick=()=>{takeControl();pet()};
+document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{takeControl();setTyped('');run(b.dataset.run)});
+outEl.textContent='Type help or tap a command below.';
+
+
+
+  function isTypingInField(e){ var t = e.target; return t && (t.closest?.('.pane button') || t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); }
   addEventListener('keydown', function(e){
+    if (e.target.closest?.('button,a') && ['Enter',' '].includes(e.key)) { if(!buffer) return; e.preventDefault(); }
     if (isTypingInField(e) || e.ctrlKey || e.metaKey || e.altKey) return;
     var code = e.code === 'Backquote' ? 'Escape' : e.code;
+    takeControl();
     press(code);
-    userTyped = true;
     if (e.key === 'Enter') { if (buffer) { run(buffer); setTyped(''); } }
     else if (e.key === 'Backspace') setTyped(buffer.slice(0, -1));
     else if (e.key === 'Escape') { setTyped(''); outEl.textContent = ''; }
@@ -538,15 +673,15 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
-  scene.add(new THREE.HemisphereLight(0xfff4e4, 0x1a1c22, 0.75));
-  var key = new THREE.DirectionalLight(0xfff1dd, 1.15);
+  scene.add(new THREE.HemisphereLight(0xeeeaff, 0x1a1c22, 0.88));
+  var key = new THREE.DirectionalLight(0xf7f0ff, 1.15);
   key.position.set(-4, 12, 7);
   key.castShadow = true;
   key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
   var sc = key.shadow.camera; sc.left = -10; sc.right = 10; sc.top = 7; sc.bottom = -7; sc.near = 1; sc.far = 30;
   key.shadow.bias = -0.0008; key.shadow.radius = 4;
   scene.add(key);
-  var rim = new THREE.DirectionalLight(0xF2A33A, 0.35);
+  var rim = new THREE.DirectionalLight(0xb18bff, 0.8);
   rim.position.set(8, 4, -6);
   scene.add(rim);
 
@@ -570,7 +705,7 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
     [['shift',2.25,'ShiftLeft','mod'],['Z',1,'KeyZ'],['X',1,'KeyX'],['C',1,'KeyC'],['V',1,'KeyV'],['B',1,'KeyB'],['N',1,'KeyN'],['M',1,'KeyM'],[',',1,'Comma'],['.',1,'Period'],['/',1,'Slash'],['shift',2.75,'ShiftRight','mod']],
     [['ctrl',1.25,'ControlLeft','mod'],['opt',1.25,'AltLeft','mod'],['cmd',1.25,'MetaLeft','mod'],['',6.25,'Space'],['cmd',1.25,'MetaRight','mod'],['opt',1.25,'AltRight','mod'],['fn',1.25,'Fn','mod'],['ctrl',1.25,'ControlRight','mod']]
   ];
-  var COLORS = { alpha: 0xE4DED1, mod: 0x3A3D45, acc: 0xE58A1F };
+  var COLORS = { alpha: 0xD9D5F3, mod: 0x55507e, acc: 0x66dbbb };
   var LABEL = { alpha: '#2A2620', mod: '#ECE8DF', acc: '#2A1C08' };
   var GAP = 0.1, U = 1, CAP_H = 0.34;
   var geoCache = {}, keys = {}, keyList = [];
@@ -635,7 +770,7 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
   var caseW = totalW + 0.7, caseD = rowsCount + 0.7;
   var caseGeo = new THREE.ExtrudeGeometry(rr(caseW, caseD, 0.45), {depth: 0.5, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 4, curveSegments: 8});
   caseGeo.rotateX(-Math.PI / 2);
-  var caseMesh = new THREE.Mesh(caseGeo, new THREE.MeshStandardMaterial({color: lin(0x2B2E35), roughness: 0.35, metalness: 0.45}));
+  var caseMesh = new THREE.Mesh(caseGeo, new THREE.MeshStandardMaterial({color: lin(0x37324e), roughness: 0.35, metalness: 0.45}));
   caseMesh.position.y = -0.3;
   caseMesh.castShadow = true; caseMesh.receiveShadow = true;
   rig.add(caseMesh);
@@ -646,11 +781,12 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
   ground.rotation.x = -Math.PI / 2; ground.position.y = -0.38; ground.receiveShadow = true;
   scene.add(ground);
 
-  var glow = lin(0xF2A33A);
+  var glow = lin(0xb18bff);
   press = function(code){
     var k = keys[code]; if (!k) return;
     k.userData.target = k.userData.base - 0.16;
-    k.children[0].material = k.children[0].material.clone();
+    if (!k.userData.activeMat) k.userData.activeMat = k.children[0].material.clone();
+    k.children[0].material = k.userData.activeMat;
     k.children[0].material.emissive = glow; k.children[0].material.emissiveIntensity = k.userData.style === 'acc' ? 0.25 : 0.12;
     k.userData.pressedAt = performance.now();
     kick();
@@ -658,7 +794,7 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
   release = function(code){
     var k = keys[code]; if (!k) return;
     k.userData.target = k.userData.base;
-    var m = k.children[0].material;
+    var m = k.userData.activeMat; if (!m) return;
     setTimeout(function(){ if (k.userData.target === k.userData.base) { m.emissiveIntensity = 0; kick(); } }, 60);
     kick();
   };
@@ -666,14 +802,14 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
   // tap / click a key
   var ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
   var CHAR = {Space:' ', Minus:'-', Equal:'=', BracketLeft:'[', BracketRight:']', Backslash:'\\', Semicolon:';', Quote:"'", Comma:',', Period:'.', Slash:'/'};
-  renderer.domElement.addEventListener('pointerdown', function(e){
+  renderer.domElement.addEventListener('click', function(e){
     var r = renderer.domElement.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
     var hit = ray.intersectObjects(keyList.map(function(k){ return k.children[0]; }))[0];
     if (!hit) return;
     var code = hit.object.parent.userData.code;
-    userTyped = true;
+    takeControl();
     press(code);
     setTimeout(function(){ release(code); }, 130);
     if (code === 'Enter') { if (buffer) { run(buffer); setTyped(''); } }
@@ -689,7 +825,7 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
   var demoIdx = 0, demoTimer = null;
   var codeFor = function(ch){ if (ch === ' ') return 'Space'; if (/[a-z]/.test(ch)) return 'Key' + ch.toUpperCase(); if (/[0-9]/.test(ch)) return 'Digit' + ch; return {'-':'Minus','/':'Slash','.':'Period'}[ch]; };
   function demo(){
-    if (userTyped || reduce) return;
+    if (userTyped || reduce || small) return;
     var cmd = DEMOS[demoIdx % DEMOS.length]; demoIdx++;
     var i = 0;
     setTyped(''); outEl.textContent = '';
@@ -729,6 +865,7 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
   var tx = 0, ty = 0, mx = 0, my = 0;
   if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', function(e){ tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, {passive:true});
 
+  var frame;
   var t0 = performance.now(), running = false, visible = true, lastActive = 0;
   function draw(){
     var t = (performance.now() - t0) / 1000;
@@ -744,9 +881,9 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
     renderer.render(scene, camera);
     if (moving) lastActive = performance.now();
   }
-  function loop(){ if (!running) return; draw(); requestAnimationFrame(loop); }
-  function start(){ if (running || !visible || document.hidden) return; running = true; requestAnimationFrame(loop); }
-  function stop(){ running = false; }
+  function loop(){ if (!running) return; draw(); frame=requestAnimationFrame(loop); }
+  function start(){ if (reduce || running || !visible || document.hidden) return; running = true; frame=requestAnimationFrame(loop); }
+  function stop(){ running = false;cancelAnimationFrame(frame); }
   function kick(){ if (reduce) { draw(); setTimeout(draw, 30); } else start(); }
 
   if ('ResizeObserver' in window) new ResizeObserver(size).observe(stage); else addEventListener('resize', size);
@@ -756,5 +893,54 @@ if(matchMedia('(pointer: coarse)').matches)document.getElementById('hint').textC
   if (reduce) draw(); else start();
 })();
 </script>
-</body>
+<script>
+(()=>{
+const get=id=>document.getElementById(id)
+function switcher(id,render){
+ const buttons=[...get(id).querySelectorAll('button')]
+ buttons.forEach((b,i)=>b.onclick=()=>{
+   buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+   render(i)
+ })
+ render(0)
+}
+switcher('skills',i=>{
+ get('terms').textContent=['Figma · Git · JavaScript · Node.js · REST APIs · React · Tailwind CSS · TypeScript','Accessibility · Agile · CI/CD · Communication · GraphQL · Jest · Next.js · Performance · Teamwork · Testing'][i]
+})
+switcher('topics',i=>{
+ const [q,a]=[
+ ['When should I be online?','Core working hours are 11:00 to 15:00 India time (IST), Monday to Friday.'],
+ ['Can I carry over unused leave?','You can carry over up to 10 unused days into the next year.'],
+ ['How often are laptops replaced?','Laptops are provided separately by the company and are refreshed every three years.']
+ ][i]
+ get('question').textContent=q
+ get('quote').textContent=a
+ get('pageNo').textContent='Source · page '+(i+2)+' / 5'
+})
+const links=new Map(),out=get('result'),form=get('shorten')
+document.querySelectorAll('a[href="#snip"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>form.elements.dest.focus({preventScroll:true}),50)))
+form.oninput=()=>out.textContent='Try an alias in this tab. Links aren’t public.'
+form.onsubmit=e=>{
+ e.preventDefault()
+ const slug=form.elements.slug.value.trim(),raw=form.elements.dest.value.trim()
+ let url
+ try{
+   url=new URL(/^[a-z][\w+.-]*:/i.test(raw)?raw:'https://'+raw)
+   if(!/^https?:$/.test(url.protocol)||url.username||url.password) throw Error()
+ }catch{out.textContent='Enter an HTTP or HTTPS address without credentials.';return}
+ if(!/^[a-z0-9_-]{3,32}$/i.test(slug)||/^(api|assets|stats|admin|health|index|favicon)$/i.test(slug)){
+   out.textContent='Choose a non-reserved alias of 3–32 letters, numbers, dashes or underscores.';return
+ }
+ if(links.has(slug)&&links.get(slug).url!==url.href){out.textContent='Alias taken in this tab. Try another.';return}
+ if(!links.has(slug)) links.set(slug,{url:url.href,count:0})
+ const entry=links.get(slug),a=document.createElement('a'),count=document.createElement('span')
+ a.href=entry.url;a.target='_blank';a.rel='noopener noreferrer'
+ a.textContent='/'+slug+' ↗ '+url.host
+ const update=()=>count.textContent=' · '+entry.count+' opens in this tab’s demo'
+ a.onclick=()=>{entry.count++;update()}
+ update();out.replaceChildren(a,count)
+}
+})()
+
+</script></body>
 </html>
