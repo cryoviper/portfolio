@@ -42,7 +42,7 @@
     <header class="nav" id="nav">
       <div class="wrap">
         <a class="logo" href="#top" aria-label="Praveen Sinwar, back to top"
-          ><b>❯_</b><span>praveen@nightshift</span></a
+          ><b>❯_</b><span>praveen@cryoviper</span></a
         >
         <button
           id="openPalette"
@@ -79,12 +79,11 @@
         ><i class="shoot" aria-hidden="true"></i><canvas id="land" aria-hidden="true"></canvas>
         <div class="wrap hero-grid">
           <div>
-            <span class="status"><i></i>open to remote frontend roles</span>
+            <span class="status"><i></i>open to internships</span>
             <h1>Praveen <span>Sinwar</span></h1>
             <p class="role"><b>Frontend developer</b> in Jaipur, India.</p>
             <p class="lede">
-              I build web apps with <b>React and JavaScript</b>. Try my timetable planner, search a handbook,
-              or explore the keyboard.
+              I’m in my second year of BCA. I built <b>Classbell</b> so students can put a whole term of classes on their calendar in one go.
             </p>
             <div class="ctas">
               <a class="btn primary" href="#projects">See my projects</a>
@@ -119,11 +118,11 @@
                   <path fill="#83eacc" d="M6 17H15V18H6ZM16 16H19V17H16Z" />
                 </svg>
               </button>
-              <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>~/london</span></div>
-              <div class="line"><span class="ps">praveen</span>@<span class="path">nightshift</span>:~$ <span id="typed"></span><span class="caret" aria-hidden="true"></span></div>
+              <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>~/portfolio</span></div>
+              <div class="line"><span class="ps">praveen</span>@<span class="path">cryoviper</span>:~$ <span id="typed"></span><span class="caret" aria-hidden="true"></span></div>
               <div class="line out" id="out" aria-live="polite"></div>
               <div id="probe" hidden>
-                <b>Press a key or tap the keyboard</b><span>Watch a real input event move a 3D key.</span>
+                <b>Press a key or tap the keyboard</b><span>You’ll see which key you pressed and how far it moves.</span>
               </div>
             </div>
             <div class="shortcuts">
@@ -135,9 +134,7 @@
             </div>
             <div id="inside" hidden>
               <p>
-                A tap casts a ray from the camera into the scene. The first key it hits has the same code as a
-                physical key, like <code>KeyA</code>. Both inputs lower that key by 0.16 scene units. Release
-                brings it back.
+                Click the A key and Three.js traces a line from the camera to the key you clicked. Press A on your keyboard and the browser sends <code>KeyA</code>. Both move the same 3D key.
               </p>
             </div>
             <p class="hint" id="hint">type on your keyboard, or try <kbd>projects</kbd> <kbd>⏎</kbd></p>
@@ -149,7 +146,7 @@
         <div class="wrap">
           <div class="sec-head">
             <span class="mono">~/projects</span>
-            <h2 id="proj-h">Selected Projects</h2>
+            <h2 id="proj-h">My projects</h2>
           </div>
 
           <a
@@ -164,7 +161,7 @@
             ><span
               ><strong>Classbell</strong
               ><small
-                >Turn a weekly timetable into calendar events. Catch clashes and skip holidays.</small
+                >Enter one week of classes and export the whole term to your calendar, minus holidays.</small
               ></span
             ><em>Try the beta ↗</em></a
           >
@@ -174,10 +171,9 @@
                 <p class="over">01 / Résumé analyzer</p>
                 <h3><a href="https://cryoviper.github.io/resume-analyzer/">Fitcheck</a></h3>
                 <p class="desc">
-                  Compare a résumé with a job description to find missing skills and weak bullet points. The
-                  PDF stays in your browser.
+                  Fitcheck shows which skills from a job posting are missing from a résumé. Edit the sample below to see the score change.
                 </p>
-                <p class="sample">Recognizes 90+ skills, including aliases such as ReactJS for React.</p>
+                <p class="sample">Your résumé stays in your browser.</p>
                 <ul class="tech">
                   <li>JavaScript</li>
                   <li>PDF.js</li>
@@ -197,9 +193,7 @@
                 <details class="build">
                   <summary>How the score works</summary>
                   <p>
-                    Fitcheck treats ReactJS and React as the same skill before comparing the two lists. With a
-                    job post, keyword overlap contributes up to 40 points. Structure and writing account for
-                    the rest. Use this as an editing checklist. It can’t predict hiring decisions.
+                    I count React and ReactJS as one skill. With a job description, matching skills are worth up to 40 points. The other 60 cover things like missing sections and whether your bullets give specific results.
                   </p>
                 </details>
               </div>
@@ -210,10 +204,10 @@
                     <div class="meter"><strong>69</strong> / 100</div>
                     <div><b>Résumé score</b><small>8 of 18 job skills found</small></div>
                   </div>
-                  <label for="bullet">Edit a fictional résumé bullet</label
+                  <label for="bullet">Edit the sample résumé</label
                   ><textarea rows="2" maxlength="180" id="bullet"></textarea>
                   <div class="rewrite">
-                    <button id="better">Try a stronger bullet</button><button id="resetFit">Reset</button>
+                    <button id="better">See a rewrite</button><button id="resetFit">Reset</button>
                   </div>
                   <div class="toggle" id="skills">
                     <button aria-pressed="true">Matched · 8</button
@@ -232,9 +226,7 @@
                   >
                 </h3>
                 <p class="desc">
-                  Shorten a URL, generate a QR code and see which sites send visitors. The API records clicks
-                  by day, referrer and device. The free demo may take a minute to wake up. Links are
-                  temporary.
+                  Snip turns a long URL into a short link and a QR code. I added a click counter so you can see when people open the link. The live demo takes a little time to start, and links are temporary.
                 </p>
                 <ul class="tech">
                   <li>Node.js</li>
@@ -260,9 +252,7 @@
                 <details class="build">
                   <summary>What happens after a click</summary>
                   <p>
-                    Snip looks up the alias in SQLite, logs the visit and returns a 302 redirect. A permanent
-                    redirect could let browsers bypass the server on later visits and undercount clicks.
-                    Repeat visits and bots can still inflate the total.
+                    I used a 302 redirect because a browser can remember a permanent redirect and skip my server next time. Snip counts requests, so two clicks from the same person can count twice.
                   </p>
                 </details>
               </div>
@@ -291,8 +281,7 @@
                   <a href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener">Askdoc</a>
                 </h3>
                 <p class="desc">
-                  Search the five-page sample handbook here or open Askdoc with your own PDF. The same search
-                  engine runs in both places, entirely in your browser.
+                  Askdoc finds the sentence in a PDF that best matches your question. I’ve put a few notes about my projects here so you can try the search without uploading a file.
                 </p>
                 <ul class="tech">
                   <li>JavaScript</li>
@@ -309,35 +298,33 @@
                   <a href="https://github.com/cryoviper/pdf-qa" target="_blank" rel="noopener">Source</a>
                 </div>
                 <details class="build">
-                  <summary>Why answers have page numbers</summary>
+                  <summary>How I find the right line</summary>
                   <p>
-                    Askdoc splits pages into passages and keeps their page numbers. BM25 ranks passages by how
-                    well their words match the question. The reader highlights the original quote so you can
-                    check the context. Paraphrases with no shared keywords can miss the right page.
+                    I split each page into short passages. BM25 ranks them by the words they share with your question. Askdoc quotes the closest sentence and keeps the page number so you can read it in context.
                   </p>
                 </details>
               </div>
               <div class="code pane">
-                <div class="bar"><i></i><i></i><i></i>~/askdoc / sample.pdf</div>
+                <div class="bar"><i></i><i></i><i></i>~/askdoc / notes</div>
                 <div class="inner">
-                  <b>Northwind Remote Handbook</b>
+                  <b>My project notes</b>
                   <form id="lookup">
                     <input
                       id="query"
-                      aria-label="Search the sample handbook"
+                      aria-label="Search my project notes"
                       maxlength="120"
                       required
-                      placeholder="Ask about leave, pay or hours"
+                      placeholder="Ask about a project"
                     /><button>Search</button>
                   </form>
                   <div class="toggle" id="topics">
-                    <button aria-pressed="true">Hours</button><button aria-pressed="false">Leave</button
-                    ><button aria-pressed="false">Equipment</button>
+                    <button aria-pressed="true">Keyboard</button><button aria-pressed="false">Snip</button
+                    ><button aria-pressed="false">Classbell</button>
                   </div>
                   <div aria-live="polite">
                     <small id="question"></small>
                     <blockquote id="quote"></blockquote>
-                    <small id="pageNo"></small>
+
                   </div>
                 </div>
               </div>
@@ -345,13 +332,13 @@
           </div>
 
           <details class="extras">
-            <summary>Five more projects</summary>
+            <summary>More projects</summary>
             <div class="grid" id="others"></div>
           </details>
 
           <div class="client">
             <h3>Client work</h3>
-            <p>A selection of sites I built through Xyron Studio.</p>
+            <p>I built these sites while running Xyron Studio.</p>
             <ul class="clist">
               <li>
                 <div>
@@ -397,16 +384,8 @@
           <div class="about">
             <div>
               <p>
-                I got into web development through client work. For one musician, I connected a portfolio to
-                YouTube so new videos would appear without a manual site update.
-              </p>
-              <p>
-                Now I’m interested in what can run entirely in the browser. Both <b>Fitcheck</b> and
-                <b>Askdoc</b> process PDFs on your device, so your documents stay private.
-              </p>
-              <p>
-                I’m a <b>second-year BCA student at MDSU, Ajmer</b>. I expect to graduate in 2028. I’m
-                studying data structures and testing alongside my coursework.
+                I started building websites for clients through Xyron Studio. One of them was a musician, Shiva Dawoliwala. I connected his site to YouTube so his latest videos would show up without anyone editing the site.</p>
+              <p>I’m now studying for a <b>BCA at MDSU, Ajmer</b>. I’m working on data structures and learning how to test the code I write.
               </p>
               <div class="creds">
                 <strong>Certifications</strong
@@ -504,7 +483,7 @@
                   <li>
                     Completed first-year coursework in programming, databases and computer fundamentals.
                   </li>
-                  <li>Second year in 2027, with graduation expected in 2028.</li>
+                  <li>I’m in my second year and expect to graduate in 2028.</li>
                 </ul>
               </div>
             </div>
@@ -515,10 +494,9 @@
       <section class="sec" id="contact" aria-labelledby="contact-h">
         <div class="wrap contact">
           <span class="mono">~/contact</span>
-          <h2 id="contact-h">Let's work together</h2>
+          <h2 id="contact-h">Get in touch</h2>
           <p>
-            I'm looking for a remote frontend or web developer role, or an internship. If you're hiring, or
-            just want to talk about a project, my inbox is open.
+            I’m looking for a frontend or full-stack internship. If your team is hiring, you can reach me by email or on LinkedIn.
           </p>
           <div class="ctas">
             <a class="btn primary" href="https://github.com/cryoviper" target="_blank" rel="noopener"
@@ -540,7 +518,7 @@
     <footer>
       <div class="wrap">
         <span>designed &amp; built by praveen sinwar</span>
-        <span>html · css · three.js · no frameworks</span>
+        <span>Jaipur, India</span>
         <a href="#top">back to top ↑</a>
       </div>
     </footer>

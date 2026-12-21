@@ -4,32 +4,32 @@
   /* ---------- other projects grid ---------- */
   var OTHERS = [
     {
-      t: 'Nook storefront',
-      d: 'E-commerce frontend with filters, a cart drawer and a validated checkout. Cart logic in cents, unit tested.',
+      t: 'Nook',
+      d: 'A practice storefront. I keep prices in cents so rounding doesn’t change your cart total.',
       tech: ['React', 'useReducer', 'Vitest'],
       live: 'storefront',
     },
     {
-      t: 'Brief meeting notes',
-      d: 'Extract action items, decisions and questions in your browser. Check off tasks and export the list as Markdown.',
+      t: 'Brief',
+      d: 'Paste meeting notes, check off tasks and save the list as Markdown.',
       tech: ['React', 'JavaScript', 'Vitest'],
       live: 'ai-saas',
     },
     {
-      t: 'Reel show finder',
-      d: 'Search TV shows, browse seasons and cast, keep a watchlist. Custom hooks and cancelled stale requests.',
+      t: 'Reel',
+      d: 'A TV watchlist. If you change your search, Reel cancels the previous request.',
       tech: ['React', 'REST API', 'Hooks'],
       live: 'show-finder',
     },
     {
-      t: 'Penny expense tracker',
-      d: 'Monthly budgets, SVG charts without a library and CSV export. Money stored in paise to avoid float errors.',
+      t: 'Penny',
+      d: 'A monthly expense tracker. I drew the charts with SVG and stored amounts in paise.',
       tech: ['JavaScript', 'SVG'],
       live: 'expense-tracker',
     },
     {
-      t: 'Nimbus weather',
-      d: 'Accessible city autocomplete, geolocation, hourly and 7-day forecasts in the city’s own timezone.',
+      t: 'Nimbus',
+      d: 'Look up a city’s weather and see the forecast in its local time.',
       tech: ['JavaScript', 'REST API'],
       live: 'weather-app',
     },
