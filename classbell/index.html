@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classbell · Weekly timetable to calendar</title>
+<meta name="description" content="Turn a weekly class schedule into a semester calendar. Check clashes, skip holidays and export an ICS file in your browser.">
+<meta name="theme-color" content="#f7f6ef">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3430ac"/><g transform="rotate(-15 20 20)" fill="#daff8b"><path d="M10 26q3-3 3-10a7 7 0 0 1 14 0q0 7 3 10zM17 28h6a3 3 0 0 1-6 0"/><circle cx="20" cy="9" r="2"/></g><path d="M29 8l3-3m-1 8 5-1" stroke="#daff8b" stroke-width="2"/></svg>Classbell</a><div class="tools"><button id="load">Open file</button><input id="json" type="file" accept=".json,application/json" hidden><button id="save">Save file ↓</button></div></header>
+<main>
+<section class="intro"><div><h1>Your week, <i>all term.</i></h1><p>Enter your classes once. Skip days off and add the term to your calendar.</p></div><div class="privacy" id="storage">Saved on this device</div></section>
+<div class="notice" id="example"><span>Exploring a sample timetable</span><button id="fresh">Start my own →</button></div>
+<nav aria-label="Planner shortcuts"><a href="#entry">Add class</a><a href="#agenda">View week</a><a href="#export">Export ↓</a></nav><div class="columns">
+<div class="editor">
+<section class="paper"><h2>Term dates</h2>
+<div class="pair"><label>First day<input type="date" id="first" min="2000-01-01" max="2099-12-31" required></label><label>Last day<input type="date" id="last" min="2000-01-01" max="2099-12-31" required></label></div>
+<details id="breaks"><summary>Days off <span id="offCount"></span></summary><div class="pair holiday"><label>Skip this date<input type="date" id="off"></label><button id="skip">Add day off</button></div><div id="holidays"></div><small id="offError" role="alert"></small></details></section>
+<form id="entry" class="paper"><h2 id="heading">Add a class</h2>
+<label>Subject<input id="subject" required maxlength="70" placeholder="e.g. Computer networks"></label>
+<fieldset><legend>Repeats every</legend><div id="weekdays"></div></fieldset>
+<div class="pair"><label>Starts<input id="start" type="time" required value="09:00"></label><label>Ends<input id="end" type="time" required value="10:00"></label></div>
+<label>Room <span>optional</span><input id="room" maxlength="60" placeholder="e.g. Lab 2"></label>
+<p role="alert" id="warning"></p>
+<div class="tools"><button id="add" class="solid">Add to week +</button><button type="button" id="cancel" hidden>Cancel</button></div>
+</form>
+</div>
+<div class="schedule">
+<section class="paper week"><div class="row"><h2>Weekly schedule</h2><button id="reset">Clear week</button></div>
+<div class="stats"><div><strong id="total">0</strong> classes this term</div><div><strong id="hours">0</strong> hours a week</div></div>
+<div id="agenda"></div>
+</section>
+<section class="paper export" id="export"><div class="row"><h2>Calendar export</h2><select id="alarm" aria-label="Reminder"><option value="0">No reminder</option><option value="10">10 min before</option><option value="30">30 min before</option></select></div>
+<p id="info" role="status"></p><button class="download" id="download">Download calendar ↓</button>
+<details><summary>How to import and share</summary><p>Import the .ics file into your calendar as a separate calendar. Times follow the importing calendar’s local clock. If you change your timetable, replace the old calendar to avoid duplicates.</p><p>To share an editable copy, choose Save file and send the JSON file to a classmate. They can use Open file here. Your file includes your schedule, rooms and days off.</p></details>
+</section>
+</div></div>
+<footer><span>No account needed. Your timetable stays in this browser.</span><a href="https://github.com/cryoviper/portfolio/issues/new?title=Classbell%20feedback" target="_blank" rel="noopener">Give feedback on GitHub ↗</a><a href="https://github.com/cryoviper/portfolio/tree/main/classbell">Source ↗</a></footer>
+</main>
+<dialog id="confirm"><h2 id="confirmTitle">Replace timetable?</h2><p id="confirmText"></p><div class="tools"><button id="no">Cancel</button><button class="solid" id="yes">Continue</button></div></dialog>
+<script src="calendar.js"></script><script src="app.js"></script>
+</body></html>
