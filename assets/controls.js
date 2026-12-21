@@ -156,7 +156,7 @@
   $('better').addEventListener('click', () =>
     speak('Score ' + document.querySelector('.meter strong').textContent),
   );
-  $('lookup').addEventListener('submit', () => speak($('pageNo').textContent.split(' · ')[1] || 'Try again'));
+  $('lookup').addEventListener('submit', () => speak($('question').textContent));
   $('shorten').addEventListener('submit', () =>
     speak($('result').querySelector('a') ? 'Link ready!' : 'Check the alias'),
   );

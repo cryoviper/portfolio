@@ -2472,12 +2472,12 @@ body:has(#commands[open]) {
 }
 
 @media (min-width: 961px) and (max-height: 820px) {
-  .hero {padding-block: clamp(30px, 5vh, 42px) 202px}
+  .hero {padding-block: clamp(50px, 8.5vh, 70px) 202px}
   .stage {max-width: 520px; margin-inline: auto}
   .hero h1 {font-size: clamp(66px, 6vw, 82px)}
 }
 @media (min-width: 961px) and (min-height: 821px) {
-  .hero {padding-block: clamp(48px, 7vh, 94px) 236px}
+  .hero {padding-block: clamp(72px, 10vh, 115px) 236px}
 }
 @media (max-width: 480px) {
   .hero {padding-block: 24px 125px}

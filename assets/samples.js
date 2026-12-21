@@ -417,28 +417,17 @@ You have
 
     // Small synonym list so everyday wording still finds the right passage.
     const SYN = {
-      laptop: ['device', 'computer'],
-      computer: ['laptop', 'device'],
-      device: ['laptop'],
-      phone: ['device'],
-      replac: ['refresh', 'upgrade'],
-      upgrade: ['refresh'],
-      lose: ['lost', 'stolen'],
-      lost: ['lose'],
-      pay: ['salary', 'paid'],
-      salary: ['pay'],
-      holiday: ['leave', 'vacation'],
-      vacation: ['leave', 'holiday'],
-      boss: ['manager'],
-      quit: ['leav', 'resign'],
-      cost: ['expense', 'price'],
-      price: ['cost'],
-      money: ['budget', 'cost'],
+      tap: ['click'],
+      timetable: ['classbell'],
+      database: ['sqlite'],
+      url: ['link'],
+      sound: ['audio'],
+      keystroke: ['keyboard'],
     };
     function queryTerms(query) {
       const base = tokenize(query);
       const out = new Set(base);
-      base.forEach((t) => (SYN[t] || []).forEach((x) => out.add(stem(x))));
+      base.forEach((t) => (Object.hasOwn(SYN, t) ? SYN[t] : []).forEach((x) => out.add(stem(x))));
       return { base, all: [...out] };
     }
 
@@ -550,61 +539,49 @@ You have
       best.sort((a, b) => b.score - a.score);
       const first = best[0];
       if (!first || first.coverage === 0) return null;
-      // add the following sentence when the best one is short and the next one continues it
-      const text = first.s.split(' ').length < 14 && first.next ? `${first.s} ${first.next}` : first.s;
-      return { text, page: first.page, confidence: Math.min(1, first.coverage) };
+      return { text: first.s, page: first.page, confidence: Math.min(1, first.coverage) };
     }
-    // A short, made-up company handbook used as sample content.
-    const SAMPLE = {
-      name: 'Northwind Remote Handbook (sample)',
-      pages: [
-        `Northwind Remote Handbook. This handbook explains how we work as a fully remote team of 38 people across India and Europe. It covers working hours, communication, time off, equipment, expenses and security. If something here is unclear, ask your manager or post in the #people channel. We review this handbook every January and July.
-How we work. We are remote first. Nobody is expected to be online all day. We care about clear written communication and finished work, not hours spent online. Every team writes a short weekly update on Friday that says what shipped, what is blocked and what is next.`,
-
-        `Working hours. Core working hours are 11:00 to 15:00 India time (IST), Monday to Friday. During core hours you should be reachable on Slack within one hour. Outside core hours, plan your day the way that works best for you. Meetings should be scheduled inside core hours whenever possible, and no meeting should be longer than 45 minutes without an agenda.
-Communication. Use Slack for quick questions, Linear for tasks and bugs, and Notion for anything that should still make sense in six months. If a decision is made in a call, write it down in Notion within 24 hours. Turn on do-not-disturb when you need focus time; that is always fine.`,
-
-        `Time off. Every full-time employee gets 24 days of paid leave per year, plus public holidays for the country they live in. Leave builds up monthly, at 2 days per month. You can carry over up to 10 unused days into the next year. Request leave in the HR portal at least two weeks before for anything longer than three days. Sick leave is separate and unlimited within reason; just tell your manager on the day.
-Parental leave. Primary caregivers get 26 weeks of paid parental leave and secondary caregivers get 6 weeks. You can take it any time in the first year after a birth or adoption.`,
-
-        `Equipment. New team members get a one-time home office equipment budget of ₹40,000 for a chair, desk, monitor or anything that helps you work comfortably. Laptops are provided separately by the company and are refreshed every three years. Keep receipts for everything you buy with the equipment budget.
-Expenses. You can expense internet costs up to ₹1,500 per month and one co-working day pass per week. Submit expenses in the HR portal before the 5th of the next month with a photo of the receipt. Expenses are paid with your salary at the end of the month.`,
-
-        `Security. Use the company password manager for every work account and turn on two-factor authentication everywhere it is offered. Never share customer data in personal chats or email. Lock your screen when you step away, even at home. If you lose a device or think an account was compromised, report it in the #security channel immediately; you will never get in trouble for reporting fast.
-Leaving the company. Your manager will plan a handover with you. Company laptops must be returned within 14 days of your last day; we send a prepaid courier box.`,
+    const notes = [
+      [
+        'Keyboard',
+        'To detect a key click, I use Three.js to trace a ray from the camera and find the first key it hits. Pressing A on your keyboard moves the same 3D key as clicking A on screen. I made the keyboard sounds with short bursts of noise and a few low tones.',
       ],
-      questions: [
-        'How many paid leave days do employees get?',
-        'What are the core working hours?',
-        'What is the home office equipment budget?',
-        'How much internet cost can I expense?',
-        'What should I do if I lose my laptop?',
+      [
+        'Snip',
+        'I use SQLite to store each short link and its destination. When you open a Snip link, the server records the click and sends a 302 redirect to the original URL. I chose a temporary redirect so browsers are less likely to skip the server on repeat visits.',
       ],
-    };
-    const index = buildIndex(chunk(SAMPLE.pages));
+      [
+        'Classbell',
+        'Classbell checks for timetable clashes by comparing the start and end times of classes on the same weekday. To skip holidays, I exclude those dates when I generate the calendar file. I save the timetable in your browser so you can edit it without an account.',
+      ],
+      [
+        'Fitcheck',
+        'Fitcheck reads your résumé in the browser using PDF.js. I count ReactJS and React as the same skill when I compare a résumé with a job description.',
+      ],
+      [
+        'Askdoc',
+        'I use BM25 to rank passages by how well they match your search. Askdoc keeps the page number with each passage so you can find the original sentence in the PDF.',
+      ],
+    ];
+    const index = buildIndex(chunk(notes.map(([, text]) => text)));
     const field = get('query');
     function search(q) {
-      let results = bm25(index, q);
-      let answer = extractAnswer(index, q, results);
-      get('question').textContent = answer ? 'Best matching passage' : 'No matching passage';
-      get('quote').textContent = answer ? answer.text : 'Try “internet costs” or “laptop replacement”.';
-      get('pageNo').textContent = answer
-        ? 'Source · page ' +
-          answer.page +
-          ' of 5 · ' +
-          results.length +
-          ' ranked ' +
-          (results.length === 1 ? 'passage' : 'passages')
-        : '';
+      const results = bm25(index, q);
+      const answer = extractAnswer(index, q, results);
+      get('question').textContent = answer
+        ? notes[answer.page - 1][0]
+        : 'Nothing in my notes about that yet.';
+      get('quote').textContent = answer ? answer.text : 'Try “keyboard sounds” or “timetable clashes”.';
     }
     switcher('topics', (i) => {
       field.value = [
-        'What are core working hours?',
-        'How many paid leave days?',
-        'What is the equipment budget?',
+        'How do you detect a key click?',
+        'Where does Snip store links?',
+        'How does Classbell check for clashes?',
       ][i];
       search(field.value);
     });
+
     field.oninput = () =>
       get('topics')
         .querySelectorAll('button')
