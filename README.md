@@ -1,11 +1,18 @@
 # Praveen Sinwar · Portfolio
 
-My personal developer portfolio: a single HTML page with an interactive 3D mechanical keyboard built in Three.js (keys press when you type, and typing commands like `projects` navigates the page), plus about, experience, projects with real code snippets, and contact.
+[Explore the portfolio](https://cryoviper.github.io/portfolio/) · [Try Classbell](https://cryoviper.github.io/portfolio/classbell/)
 
-**Live:** https://cryoviper.github.io/portfolio/
+A pixel-art London skyline, a 61-key interactive keyboard and a terminal. Press **Ctrl+K** or **⌘K** to find a command, or use the visible navigation. Click the moon to change the sky. Sound starts with keyboard interaction and can be muted.
 
-- Plain HTML, CSS and JavaScript; Three.js loaded from a CDN for the hero
-- Responsive from 360px phones up, keyboard accessible, respects reduced motion
-- Pauses the 3D scene when it is off screen or the tab is hidden
+## How it works
 
-Built by [Praveen Sinwar](https://github.com/cryoviper).
+- [The desk](assets/desk.js) draws the skyline on a canvas. Physical keys and Three.js raycasts share a key map. The inspector shows the key code, index and travel. The render loop pauses when the keyboard leaves the viewport.
+- [Controls](assets/controls.js) handles the command palette, Pixel's movement and the synthesized key sounds.
+- [Project samples](assets/samples.js) runs résumé scoring and handbook search in the browser. The inline Snip example uses a temporary map. Its live demo links to the separate Express service.
+- [Classbell](classbell/) is a standalone weekly planner with calendar export, conflict detection and local storage.
+
+## Local preview
+
+Run a static server from this folder, for example with `python -m http.server 8000`, then visit `http://localhost:8000/`. No build step is required. The keyboard uses the bundled [Three.js r128](assets/three-LICENSE.txt). The page remains navigable without WebGL.
+
+Changes to main are published by [GitHub Actions](.github/workflows/deploy.yml).
