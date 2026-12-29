@@ -113,22 +113,27 @@
     { passive: true },
   );
   var navLinks = [].slice.call(document.querySelectorAll('.nav ul a'));
-  if ('IntersectionObserver' in window) {
-    var so = new IntersectionObserver(
-      function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting)
-            navLinks.forEach(function (l) {
-              l.classList.toggle('cur', l.getAttribute('href') === '#' + e.target.id);
-            });
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    ['about', 'experience', 'projects', 'contact'].forEach(function (id) {
-      so.observe(document.getElementById(id));
+  const sections = navLinks.map(link => document.querySelector(link.hash));
+  let scheduled = false;
+  function syncNav() {
+    scheduled = false;
+    const marker = Math.max(90, innerHeight * 0.28);
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = bottom ? sections.at(-1) : sections.filter(s => s.getBoundingClientRect().top <= marker).pop();
+    navLinks.forEach((link,i) => {
+      const on = sections[i] === current;
+      link.classList.toggle('cur', on);
+      if (on) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
     });
   }
+  function queueNav() {
+    if (!scheduled) requestAnimationFrame(syncNav);
+    scheduled = true;
+  }
+  addEventListener('scroll',queueNav,{passive:true});
+  addEventListener('resize',queueNav);
+  syncNav();
 
   /* ---------- experience tabs (arrow keys supported) ---------- */
   var tabs = [].slice.call(document.querySelectorAll('[role=tab]'));
@@ -166,6 +171,10 @@
     toggle.setAttribute('aria-expanded', String(on));
     toggle.textContent = on ? '× Close' : '☰ Menu';
   }
+  matchMedia('(max-width: 740px)').addEventListener('change', () => menuOpen(false));
+  document.addEventListener('focusin', e => {
+    if (e.target !== toggle && !mainnav.contains(e.target)) menuOpen(false);
+  });
   toggle.onclick = () => menuOpen(!mainnav.classList.contains('open'));
   document.addEventListener('click', (e) => {
     if (!toggle.contains(e.target)) menuOpen(false);
@@ -183,13 +192,14 @@
     outEl = document.getElementById('out');
   var buffer = '';
   var COMMANDS = {
-    help: 'inspect · about · experience · projects · contact · github · ls · whoami · cat · clear',
+    help: 'inspect · projects · clients · about · experience · contact · github · ls · whoami · cat · clear',
+    clients: '→ jumping to client work',
     about: '→ jumping to about',
     experience: '→ jumping to experience',
     projects: '→ jumping to projects',
     contact: '→ jumping to contact',
     github: '→ opening github.com/cryoviper',
-    ls: 'about  experience  projects  contact',
+    ls: 'projects  clients  about  experience  contact',
     whoami: 'praveen, full-stack developer',
     clear: '',
   };
@@ -201,7 +211,8 @@
     cmd = cmd.trim().toLowerCase();
     if (!cmd) return;
     if (cmd === 'inspect') {
-      inspect.click();
+      if (inspect.hidden) outEl.textContent = 'Key inspection needs WebGL. Try projects or help.';
+      else inspect.click();
       return;
     }
     if (cmd === 'cat') {
@@ -210,7 +221,7 @@
     }
     var res = COMMANDS.hasOwnProperty(cmd) ? COMMANDS[cmd] : 'command not found: ' + cmd + '. try "help"';
     outEl.textContent = res;
-    if (/^(about|experience|projects|contact)$/.test(cmd))
+    if (/^(about|experience|projects|clients|contact)$/.test(cmd))
       setTimeout(function () {
         document.getElementById(cmd).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       }, 350);
@@ -496,7 +507,11 @@
       e.altKey
     )
       return;
-    if (e.code === 'Space' || e.key === ' ') e.preventDefault();
+    if (e.key === 'Tab') return;
+    if (e.code === 'Space' || e.key === ' ') {
+      if (!buffer && !probing) return;
+      e.preventDefault();
+    }
     var code = e.code === 'Backquote' ? 'Escape' : e.code;
     takeControl();
     document.dispatchEvent(new CustomEvent('pixel-key', { detail: code }));
@@ -526,14 +541,19 @@
     release(e.code === 'Backquote' ? 'Escape' : e.code);
   });
 
-  if (!window.THREE) return;
+  function basicMode() {
+    COMMANDS.help = COMMANDS.help.replace('inspect · ', '');
+    document.getElementById('hint').textContent = 'Use the links above or type a command.';
+    stage.classList.add('basic');
+  }
+  if (!window.THREE) return basicMode();
   var renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'default' });
   } catch (e) {
-    return;
+    return basicMode();
   }
-  if (!renderer.getContext()) return;
+  if (!renderer.getContext()) return basicMode();
   stage.classList.add('gl');
   inspect.hidden = false;
   stage.appendChild(renderer.domElement);

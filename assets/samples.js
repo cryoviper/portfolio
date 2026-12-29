@@ -601,7 +601,7 @@ You have
         setTimeout(() => form.elements.dest.focus({ preventScroll: true }), 50),
       ),
     );
-  form.oninput = () => (out.textContent = 'Try an alias in this tab. Links aren’t public.');
+  form.oninput = () => (out.textContent = 'This sample creates links only in this tab.');
   form.onsubmit = (e) => {
     e.preventDefault();
     const slug = form.elements.slug.value.trim(),
@@ -630,7 +630,7 @@ You have
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.textContent = '/' + slug + ' ↗ ' + url.host;
-    const update = () => (count.textContent = ' · ' + entry.count + ' opens in this tab’s demo');
+    const update = () => (count.textContent = ' · ' + entry.count + (entry.count === 1 ? ' open' : ' opens') + ' in this tab');
     a.onclick = () => {
       entry.count++;
       update();
