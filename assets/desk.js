@@ -190,7 +190,7 @@
     contact: '→ jumping to contact',
     github: '→ opening github.com/cryoviper',
     ls: 'about  experience  projects  contact',
-    whoami: 'praveen, frontend developer',
+    whoami: 'praveen, full-stack developer',
     clear: '',
   };
   function setTyped(t) {
