@@ -175,7 +175,7 @@
       ['Experience and education', '03', jump('experience')],
       ['Contact', '04', jump('contact')],
       ['Download résumé', 'PDF', () => document.querySelector('a[download]').click()],
-      ['Open Classbell timetable', 'APP', () => $('classbell').click()],
+      ['Open Classbell timetable', 'APP', () => $('planner-link').click()],
       ['Switch sky · dusk / midnight', 'SKY', () => $('sky').click()],
       [muted ? 'Turn key sounds on' : 'Turn key sounds off', 'SFX', audioToggle],
       [

@@ -16,3 +16,9 @@ From this directory, run
     node test/calendar.mjs
 
 The checks cover adjacent classes, clashes, invalid dates, leap days, term boundaries, skipped dates, Unicode folding, escaped text and reminder parsing.
+
+### Rescheduling a clash
+
+Try adding a Monday class from 09:00 to 10:00 on the sample timetable. Use the proposed time, review it and submit to save. Suggestions preserve duration and weekdays, use 08:00–20:00 local time and prefer the earlier start on ties. Manual entries can still fall outside this range.
+
+The search sorts occupied intervals for the selected weekdays and scans the gaps in O(n log n) time. Run `node test/slots.mjs` to compare the results with 392 minute-by-minute reference searches.

@@ -50,7 +50,14 @@ const controls=C.days.map((d,i)=>{
  $('weekdays').append(b)
  return b
 })
+function clearSuggestion(){
+ $('suggest').replaceChildren()
+ $('warning').textContent=''
+}
+$('entry').addEventListener('input',clearSuggestion)
+$('weekdays').addEventListener('click',clearSuggestion)
 function fill(c,id=-1){
+ clearSuggestion()
  editing=id
  $('warning').textContent=''
  $('subject').value=c?.subject||''
@@ -70,6 +77,7 @@ function replace(t){
  render()
 }
 function render(){
+ clearSuggestion()
  $('first').value=state.first
  $('last').value=state.last
  $('off').min=state.first
@@ -120,7 +128,19 @@ $('entry').onsubmit=e=>{
  const c={subject:$('subject').value.trim(),room:$('room').value.trim(),start:$('start').value,end:$('end').value,
  days:controls.flatMap((b,i)=>b.getAttribute('aria-pressed')==='true'?[i]:[])}
  const err=C.checkClass(c,state.classes.filter((_,i)=>i!==editing))||(state.classes.length>=100&&editing===-1?'Maximum 100 classes.':'')
+ clearSuggestion()
  $('warning').textContent=err
+ if(err.startsWith('Clash')) {
+  const alt=C.nearest(c,state.classes.filter((_,i)=>i!==editing))
+  const note=alt?'Closest free time on all selected days (08:00–20:00)':'No shared slot between 08:00 and 20:00. Try fewer days or a shorter class.'
+  $('suggest').append(node('small',note))
+  if(alt) $('suggest').append(button('Use '+alt.start+'–'+alt.end,()=>{
+   $('start').value=alt.start
+   $('end').value=alt.end
+   clearSuggestion()
+   $('add').focus()
+  }))
+ }
  if(err)return
  apply(()=>{if(editing===-1)state.classes.push(c);else state.classes[editing]=c;fill()})
 }

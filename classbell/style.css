@@ -1,4 +1,6 @@
 *{box-sizing:border-box}
+#suggest:not(:empty){display:grid;gap:10px;background:#efedff;padding:14px;border-radius:12px;margin-bottom:16px;color:var(--blue)}
+#suggest small{color:inherit;font-size:14px}
 :root{--ink:#1b2036;--blue:#3932af;--line:#dedfdc;--muted:#5d6271;--lime:#dbff91}
 [hidden]{display:none!important}
 body{margin:0;color:var(--ink);background:radial-gradient(#dcdccf 0.65px,transparent .9px) 0 0/15px 15px,#f8f7f1;font:16px/1.45 Arial,sans-serif}
