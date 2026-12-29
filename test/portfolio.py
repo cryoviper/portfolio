@@ -45,6 +45,7 @@ def check(browser, graphics):
     for i, start in enumerate(['11:15', '08:00', '14:00']):
         find('#lengths button').nth(i).click()
         assert start in find('#window-result').inner_text()
+    find('#short-links .try summary').click()
     find('#shorten button').click()
     assert 'github.com' in find('#result').inner_text()
     find('#shorten input').first.fill('example.org')
