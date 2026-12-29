@@ -24,6 +24,28 @@ const Calendar = (() => {
     return ''
   }
 
+  // A recurring slot must be free on every selected day. Walk the union
+  // of occupied intervals, checking the closest start in each gap.
+  function nearest(c, list, lower='08:00', upper='20:00') {
+    if(checkClass(c,[]) || !validTime(lower) || !validTime(upper)) return null
+    const wanted=minutes(c.start), duration=minutes(c.end)-wanted
+    const busy=list.filter(item=>item.days.some(d=>c.days.includes(d)))
+      .map(item=>[minutes(item.start),minutes(item.end)]).sort((a,b)=>a[0]-b[0])
+    let cursor=minutes(lower), best=null
+    const limit=minutes(upper)
+    for(const [start,end] of [...busy,[limit,limit]]) {
+      const latest=Math.min(start,limit)-duration
+      if(cursor<=latest) {
+        const candidate=Math.min(latest,Math.max(cursor,wanted))
+        if(best===null || Math.abs(candidate-wanted)<Math.abs(best-wanted)) best=candidate
+      }
+      cursor=Math.max(cursor,end)
+      if(cursor>=limit) break
+    }
+    const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+    return best===null ? null : {...c,start:clock(best),end:clock(best+duration)}
+  }
+
   function parse(raw) {
     const t=JSON.parse(raw)
     if(!t || t.version!==1 || checkTerm(t) || ![0,10,30].includes(t.alarm) || !Array.isArray(t.off)||t.off.length>366||!t.off.every(validDate)||!Array.isArray(t.classes)||t.classes.length>100) throw Error('Invalid timetable')
@@ -78,6 +100,6 @@ const Calendar = (() => {
     lines.push('END:VCALENDAR')
     return lines.map(fold).join('\r\n')+'\r\n'
   }
-  return {days,date,day,minutes,checkTerm,checkClass,parse,schedule,exportCalendar}
+  return {nearest,days,date,day,minutes,checkTerm,checkClass,parse,schedule,exportCalendar}
 })()
 if(typeof module!=='undefined') module.exports=Calendar

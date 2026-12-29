@@ -19,7 +19,7 @@
     <meta property="og:title" content="Praveen Sinwar · Full-Stack Developer" />
     <meta
       property="og:description"
-      content="Explore Fitcheck, Snip and Askdoc by Praveen Sinwar, a full-stack developer in Jaipur."
+      content="Try Snip, Classbell, Fitcheck and Askdoc by Praveen Sinwar, a full-stack developer in Jaipur."
     />
     <meta property="og:image" content="https://cryoviper.github.io/portfolio/social-preview.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -79,14 +79,14 @@
         ><i class="shoot" aria-hidden="true"></i><canvas id="land" aria-hidden="true"></canvas>
         <div class="wrap hero-grid">
           <div>
-            <span class="status"><i></i>open to remote roles &amp; internships</span>
+            <span class="status"><i></i>open to remote roles &amp; paid internships</span>
             <h1>Praveen <span>Sinwar</span></h1>
             <p class="role"><b>Full-stack developer</b> in Jaipur, India.</p>
             <p class="lede">
-              I’m a second-year BCA student. I build React interfaces and Node.js APIs. My URL shortener, <b>Snip</b>, tracks clicks with Express and SQLite.
+              I build React apps and Node.js APIs. At <a href="#clients" style="text-decoration:underline;text-underline-offset:3px"><b>Xyron Studio</b></a>, I shipped client sites and built a lead tracker with role-based access. I’m in my second year of BCA.
             </p>
             <div class="ctas">
-              <a class="btn primary" href="#projects">See my projects</a>
+              <a class="btn primary" href="#projects">Try my projects</a>
               <a class="btn" download="Praveen-Sinwar.pdf" href="Praveen-Sinwar.pdf">Résumé ↓</a
               ><a class="reach" href="#contact">Get in touch ↗</a>
             </div>
@@ -146,29 +146,100 @@
         <div class="wrap">
           <div class="sec-head">
             <span class="mono">~/projects</span>
-            <h2 id="proj-h">My projects</h2>
+            <h2 id="proj-h">Selected projects</h2>
+            <nav class="work-nav" aria-label="Jump to work">
+              <a href="#clients">Client sites ↓</a><a href="#planner">Classbell</a><a href="https://cryoviper.github.io/storefront/">React storefront ↗</a>
+            </nav>
           </div>
 
-          <a
-            id="classbell"
-            href="https://cryoviper.github.io/portfolio/classbell/"
-            target="_blank"
-            rel="noopener"
-            ><svg viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="1" y="4" width="38" height="34" rx="7" fill="#ffe1be" />
-              <path d="M1 14h38M11 1v7M29 1v7" stroke="#ac654b" stroke-width="3" />
-              <path d="M12 25l6 5 10-11" stroke="#26243a" stroke-width="3" fill="none" /></svg
-            ><span
-              ><strong>Classbell</strong
-              ><small
-                >Enter one week of classes and export the whole term to your calendar, minus holidays.</small
-              ></span
-            ><em>Try the beta ↗</em></a
-          >
           <div class="feat">
             <article class="fp">
               <div>
-                <p class="over">01 / Résumé analyzer</p>
+                <p class="over">01 / Full-stack · URL shortener</p>
+                <h3>
+                  <a href="https://snip-url-shortener-zcxu.onrender.com/" target="_blank" rel="noopener"
+                    >Snip</a
+                  >
+                </h3>
+                <p class="desc">
+                  Snip turns a URL into a QR code and a short link. Its dashboard breaks down visits by day, device and referrer. The sample runs locally. The live server can take a few seconds to start. Live links are temporary.
+                </p>
+                <ul class="tech">
+                  <li>Node.js</li>
+                  <li>Express</li>
+                  <li>SQLite</li>
+                  <li>12 API &amp; unit tests</li>
+                  <li>Docker</li>
+                </ul>
+                <div class="links">
+                  <a
+                    class="live"
+                    href="https://snip-url-shortener-zcxu.onrender.com/"
+                    target="_blank"
+                    rel="noopener"
+                    >Live demo ↗</a
+                  >
+                  <a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener"
+                    >Source
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M5 11l6-6M6 5h5v5" /></svg
+                  ></a>
+                </div>
+                <details class="build">
+                  <summary>What happens after a click</summary>
+                  <p>
+                    I used a 302 redirect because a browser can remember a permanent redirect and skip my server next time. Snip counts requests, so two clicks from the same person can count twice. To let people delete a link without an account, the browser keeps a private token and SQLite stores only its hash.
+                  </p>
+                </details>
+              </div>
+              <div class="code pane" id="snip" tabindex="-1">
+                <div class="bar"><i></i><i></i><i></i>~/snip / browser demo</div>
+                <div class="inner">
+                  <form id="shorten">
+                    <label
+                      >Destination<input
+                        name="dest"
+                        required
+                        maxlength="2048"
+                        value="https://github.com/cryoviper" /></label
+                    ><label>Custom alias<input name="slug" required maxlength="32" value="praveen" /></label
+                    ><button>Create alias →</button>
+                  </form>
+                  <div id="result" role="status">Try an alias in this tab. Links aren’t public.</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="fp" id="planner">
+              <div>
+                <p class="over">02 / Scheduling</p>
+                <h3><a id="planner-link" href="./classbell/index.html">Classbell</a></h3>
+                <p class="desc">A class that fits on Monday can clash on Wednesday. Classbell finds the closest time that works on both days, then exports the term to your calendar, skipping holidays.</p>
+                <ul class="tech"><li>JavaScript</li><li>Interval merging</li><li>iCalendar</li></ul>
+                <div class="links"><a class="live" href="./classbell/index.html">Open planner ↗</a><a href="https://github.com/cryoviper/portfolio/tree/main/classbell">Source</a>
+                  <a href="https://github.com/cryoviper/portfolio/tree/main/classbell/test">Tests</a></div>
+                <details class="build"><summary>How the time suggestion works</summary>
+                  <p>I combine busy periods across the selected days, then compare the gaps from 08:00 to 20:00. Each suggestion keeps the original duration. If two slots are equally close, the earlier one wins.</p>
+                </details>
+              </div>
+              <div class="code pane" id="slot-demo">
+                <div class="bar"><i></i><i></i><i></i>~/classbell / sample week</div>
+                <div class="slot-body">
+                  <strong>Fit a lab into both days</strong>
+                  <div id="lengths" role="group" aria-label="Lab length in minutes">
+                    <button aria-pressed="false">30 min</button><button aria-pressed="true">60 min</button><button aria-pressed="false">90 min</button>
+                  </div>
+                  <div class="ticks" aria-hidden="true"><span>08</span><span>10</span><span>12</span><span>14</span><span>16</span></div>
+                  <div id="tracks"></div>
+                  <div class="legend">● Existing class <span>● Suggested lab</span></div>
+                  <div role="status" id="window-result"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="fp">
+              <div>
+                <p class="over">03 / Résumé analyzer</p>
                 <h3><a href="https://cryoviper.github.io/resume-analyzer/">Fitcheck</a></h3>
                 <p class="desc">
                   Fitcheck shows which skills from a job posting are missing from a résumé. Edit the sample below to see the score change.
@@ -219,64 +290,7 @@
             </article>
             <article class="fp">
               <div>
-                <p class="over">02 / URL shortener API</p>
-                <h3>
-                  <a href="https://snip-url-shortener-zcxu.onrender.com/" target="_blank" rel="noopener"
-                    >Snip</a
-                  >
-                </h3>
-                <p class="desc">
-                  Snip turns a long URL into a short link and a QR code. I added a click counter so you can see when people open the link. The live demo takes a little time to start, and links are temporary.
-                </p>
-                <ul class="tech">
-                  <li>Node.js</li>
-                  <li>Express</li>
-                  <li>SQLite</li>
-                  <li>12 API &amp; unit tests</li>
-                  <li>Docker</li>
-                </ul>
-                <div class="links">
-                  <a
-                    class="live"
-                    href="https://snip-url-shortener-zcxu.onrender.com/"
-                    target="_blank"
-                    rel="noopener"
-                    >Live demo ↗</a
-                  >
-                  <a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener"
-                    >Source
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
-                      <path d="M5 11l6-6M6 5h5v5" /></svg
-                  ></a>
-                </div>
-                <details class="build">
-                  <summary>What happens after a click</summary>
-                  <p>
-                    I used a 302 redirect because a browser can remember a permanent redirect and skip my server next time. Snip counts requests, so two clicks from the same person can count twice.
-                  </p>
-                </details>
-              </div>
-              <div class="code pane" id="snip" tabindex="-1">
-                <div class="bar"><i></i><i></i><i></i>~/snip / browser demo</div>
-                <div class="inner">
-                  <form id="shorten">
-                    <label
-                      >Destination<input
-                        name="dest"
-                        required
-                        maxlength="2048"
-                        value="https://github.com/cryoviper" /></label
-                    ><label>Custom alias<input name="slug" required maxlength="32" value="praveen" /></label
-                    ><button>Create alias →</button>
-                  </form>
-                  <div id="result" role="status">Try an alias in this tab. Links aren’t public.</div>
-                </div>
-              </div>
-            </article>
-
-            <article class="fp">
-              <div>
-                <p class="over">03 / PDF search</p>
+                <p class="over">04 / PDF search</p>
                 <h3>
                   <a href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener">Askdoc</a>
                 </h3>
@@ -336,16 +350,15 @@
             <div class="grid" id="others"></div>
           </details>
 
-          <div class="client">
+          <div class="client" id="clients">
             <h3>Client work</h3>
-            <p>I built these sites while running Xyron Studio.</p>
+            <p>I took these sites from initial requirements through deployment at Xyron Studio.</p>
             <ul class="clist">
               <li>
                 <div>
                   <b>Shiva Dawoliwala, artist portfolio</b
                   ><span class="d"
-                    >A musician's site with his latest YouTube videos and Spotify tracks pulled in by
-                    API.</span
+                    >New releases appear automatically through the YouTube Data API. Visitors can play tracks through embedded Spotify players.</span
                   >
                 </div>
                 <a href="https://shivadawoliwala.com" target="_blank" rel="noopener">shivadawoliwala.com ↗</a>
@@ -384,7 +397,7 @@
           <div class="about">
             <div>
               <p>
-                I started building websites for clients through Xyron Studio. One of them was a musician, Shiva Dawoliwala. I connected his site to YouTube so his latest videos would show up without anyone editing the site.</p>
+                At Xyron Studio, I worked directly with clients from the first call through deployment. When I needed a better way to follow up with leads, I built a tracker with Supabase authentication, user roles and a browser dialer.</p>
               <p>I’m now studying for a <b>BCA at MDSU, Ajmer</b>. I’m working on data structures and learning how to test the code I write.
               </p>
               <div class="creds">
@@ -496,12 +509,11 @@
           <span class="mono">~/contact</span>
           <h2 id="contact-h">Get in touch</h2>
           <p>
-            I’m looking for a remote junior role or internship in full-stack or frontend development. If your team is hiring, you can reach me by email or on LinkedIn.
+            I’m based in Jaipur (IST, UTC+5:30) and available for paid internships and junior roles on remote teams working with React or Node.js.
           </p>
           <div class="ctas">
-            <a class="btn primary" href="https://github.com/cryoviper" target="_blank" rel="noopener"
-              >GitHub ↗</a
-            ><a class="btn" href="mailto:hello@xyron.studio">Email me ↗</a
+            <a class="btn primary" href="mailto:hello@xyron.studio">Email me ↗</a
+            ><a class="btn" href="https://github.com/cryoviper" target="_blank" rel="noopener">GitHub ↗</a
             ><a
               class="btn"
               href="https://www.linkedin.com/in/praveen-sinwar-b4691934b/"
@@ -525,6 +537,8 @@
 
     <script defer src="assets/three.r128.min.js"></script>
     <script defer src="assets/desk.js"></script>
+    <script defer src="classbell/calendar.js"></script>
+    <script defer src="assets/slots.js"></script>
     <script defer src="assets/samples.js"></script>
     <dialog id="commands" aria-label="Command palette">
       <div>
