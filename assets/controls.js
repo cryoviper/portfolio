@@ -6,10 +6,13 @@
     query = $('commandQuery'),
     options = $('actions'),
     reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let muted = false,
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+    $('openPalette').querySelector('kbd').textContent = '⌘ K';
+  }
+  let muted = true,
     ctx,
     noise,
-    still = false,
+    still = reduce.matches,
     anim,
     reactTimer;
   function speak(text) {
@@ -90,6 +93,7 @@
   function audioToggle() {
     const b = $('sound');
     muted = !muted;
+    try { localStorage.setItem('portfolio.sound', muted ? 'off' : 'on'); } catch {}
     held.clear();
     b.setAttribute('aria-pressed', String(!muted));
     b.textContent = muted ? 'Sound off' : 'Sound on';
@@ -98,7 +102,36 @@
       setTimeout(() => playKey('Enter', true), 85);
     }
   }
+  try {
+    if (localStorage.getItem('portfolio.sound') === 'on') {
+      muted = false;
+      $('sound').setAttribute('aria-pressed', 'true');
+      $('sound').textContent = 'Sound on';
+    }
+  } catch {}
   $('sound').onclick = audioToggle;
+
+  const copy = $('copy-email');
+  if (navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    let reset;
+    copy.onclick = async () => {
+      const status = $('copy-status');
+      try {
+        await navigator.clipboard.writeText($('address').textContent);
+        status.textContent = 'Email copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents($('address'));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Address selected. Use Copy to finish.';
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => { status.textContent = ''; }, 3000);
+    };
+  }
   document.addEventListener('pixel-key', (e) => playKey(e.detail));
   document.addEventListener('pixel-up', (e) => playKey(e.detail, true));
   window.addEventListener('blur', () => held.clear());
@@ -175,6 +208,11 @@
       ['Experience and education', '03', jump('experience')],
       ['Contact', '04', jump('contact')],
       ['Download résumé', 'PDF', () => document.querySelector('a[download]').click()],
+      ['Client work at Xyron Studio', 'WORK', jump('clients')],
+      ['Snip · URL shortener', 'DEMO', jump('short-links')],
+      ['Classbell · Schedule a lab', 'DEMO', jump('planner')],
+      ['Fitcheck · Résumé analyzer', 'DEMO', jump('fitcheck')],
+      ['Askdoc · PDF search', 'DEMO', jump('askdoc')],
       ['Open Classbell timetable', 'APP', () => $('planner-link').click()],
       ['Switch sky · dusk / midnight', 'SKY', () => $('sky').click()],
       [muted ? 'Turn key sounds on' : 'Turn key sounds off', 'SFX', audioToggle],

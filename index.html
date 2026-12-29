@@ -21,7 +21,7 @@
       property="og:description"
       content="Try Snip, Classbell, Fitcheck and Askdoc by Praveen Sinwar, a full-stack developer in Jaipur."
     />
-    <meta property="og:image" content="https://cryoviper.github.io/portfolio/social-preview.jpg" />
+    <meta property="og:image" content="https://cryoviper.github.io/portfolio/social-preview.jpg?v=work3" />
     <meta name="twitter:card" content="summary_large_image" />
     <link
       rel="icon"
@@ -34,23 +34,23 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="assets/nightshift.css" />
+    <link rel="stylesheet" href="assets/nightshift.css?v=work3" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="nav" id="nav">
       <div class="wrap">
-        <a class="logo" href="#top" aria-label="Praveen Sinwar, back to top"
-          ><b>❯_</b><span>praveen@cryoviper</span></a
+        <a class="logo" href="#top" aria-label="praveen@cryoviper · Back to top"
+          ><b aria-hidden="true">❯_</b><span>praveen@cryoviper</span></a
         >
         <button
           id="openPalette"
-          aria-label="Commands · open command palette"
+          title="Open command palette"
           aria-haspopup="dialog"
           aria-keyshortcuts="Control+k Meta+k"
         >
-          <span>Commands</span><kbd>Ctrl K</kbd></button
+          <span>Commands</span> <kbd>Ctrl K</kbd></button
         ><button id="menu" aria-controls="mainnav" aria-expanded="false">☰ Menu</button>
         <nav id="mainnav" aria-label="Main">
           <ul>
@@ -79,21 +79,21 @@
         ><i class="shoot" aria-hidden="true"></i><canvas id="land" aria-hidden="true"></canvas>
         <div class="wrap hero-grid">
           <div>
-            <span class="status"><i></i>open to remote roles &amp; paid internships</span>
+            <span class="status"><i></i>open to remote work</span>
             <h1>Praveen <span>Sinwar</span></h1>
             <p class="role"><b>Full-stack developer</b> in Jaipur, India.</p>
             <p class="lede">
-              I build React apps and Node.js APIs. At <a href="#clients" style="text-decoration:underline;text-underline-offset:3px"><b>Xyron Studio</b></a>, I shipped client sites and built a lead tracker with role-based access. I’m in my second year of BCA.
+              I work with React and Node.js. At <a href="#clients">Xyron Studio</a>, I built an internal lead tracker and a musician’s website that updates whenever he posts a video.
             </p>
             <div class="ctas">
               <a class="btn primary" href="#projects">Try my projects</a>
               <a class="btn" download="Praveen-Sinwar.pdf" href="Praveen-Sinwar.pdf">Résumé ↓</a
-              ><a class="reach" href="#contact">Get in touch ↗</a>
+              ><a class="reach" href="#contact">Contact</a>
             </div>
           </div>
           <div class="desk">
             <div class="stage" id="stage">
-              <div class="fallback">Type help or use the shortcuts below.</div>
+              <div class="fallback"><nav aria-label="Quick links"><a href="#clients">Client work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div>
             </div>
             <div class="term" id="term">
               <button id="cat" type="button" title="Pet Pixel" aria-label="Pet Pixel the cat">
@@ -129,7 +129,7 @@
               <button id="inspect" aria-controls="inside probe" hidden aria-pressed="false">
                 Inspect keys</button
               ><button data-run="help">help</button
-              ><button id="sound" title="Keyboard sound" aria-pressed="true">Sound on</button
+              ><button id="sound" title="Keyboard sound" aria-pressed="false">Sound off</button
               ><button data-run="cat">cat ฅ</button>
             </div>
             <div id="inside" hidden>
@@ -147,13 +147,16 @@
           <div class="sec-head">
             <span class="mono">~/projects</span>
             <h2 id="proj-h">Selected projects</h2>
-            <nav class="work-nav" aria-label="Jump to work">
-              <a href="#clients">Client sites ↓</a><a href="#planner">Classbell</a><a href="https://cryoviper.github.io/storefront/">React storefront ↗</a>
-            </nav>
           </div>
-
+          <nav class="work-nav" aria-label="Jump to work">
+            <a href="#short-links">Snip</a>
+            <a href="#planner">Classbell</a>
+            <a href="#fitcheck">Fitcheck</a>
+            <a href="#askdoc">Askdoc</a>
+            <a href="#clients">Client work ↓</a>
+          </nav>
           <div class="feat">
-            <article class="fp">
+            <article class="fp" id="short-links">
               <div>
                 <p class="over">01 / Full-stack · URL shortener</p>
                 <h3>
@@ -162,13 +165,13 @@
                   >
                 </h3>
                 <p class="desc">
-                  Snip turns a URL into a QR code and a short link. Its dashboard breaks down visits by day, device and referrer. The sample runs locally. The live server can take a few seconds to start. Live links are temporary.
+                  Create a short link and QR code, then see when people visit, which devices they use and where they came from.
                 </p>
                 <ul class="tech">
                   <li>Node.js</li>
                   <li>Express</li>
                   <li>SQLite</li>
-                  <li>12 API &amp; unit tests</li>
+                  <li>12 API and unit tests</li>
                   <li>Docker</li>
                 </ul>
                 <div class="links">
@@ -180,20 +183,18 @@
                     >Live demo ↗</a
                   >
                   <a href="https://github.com/cryoviper/url-shortener" target="_blank" rel="noopener"
-                    >Source
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
-                      <path d="M5 11l6-6M6 5h5v5" /></svg
-                  ></a>
+                    >Source</a>
                 </div>
+                <p class="demo-note">The live demo may take a moment to start. Links are temporary.</p>
                 <details class="build">
-                  <summary>What happens after a click</summary>
+                  <summary>Why I chose a 302 redirect</summary>
                   <p>
                     I used a 302 redirect because a browser can remember a permanent redirect and skip my server next time. Snip counts requests, so two clicks from the same person can count twice. To let people delete a link without an account, the browser keeps a private token and SQLite stores only its hash.
                   </p>
                 </details>
               </div>
               <div class="code pane" id="snip" tabindex="-1">
-                <div class="bar"><i></i><i></i><i></i>~/snip / browser demo</div>
+                <div class="bar"><i></i><i></i><i></i>~/snip / local demo</div>
                 <div class="inner">
                   <form id="shorten">
                     <label
@@ -205,7 +206,7 @@
                     ><label>Custom alias<input name="slug" required maxlength="32" value="praveen" /></label
                     ><button>Create alias →</button>
                   </form>
-                  <div id="result" role="status">Try an alias in this tab. Links aren’t public.</div>
+                  <div id="result" role="status">This sample creates links only in this tab.</div>
                 </div>
               </div>
             </article>
@@ -214,9 +215,9 @@
               <div>
                 <p class="over">02 / Scheduling</p>
                 <h3><a id="planner-link" href="./classbell/index.html">Classbell</a></h3>
-                <p class="desc">A class that fits on Monday can clash on Wednesday. Classbell finds the closest time that works on both days, then exports the term to your calendar, skipping holidays.</p>
+                <p class="desc">Classbell turns a weekly timetable into a semester calendar. Change the lab length to find the closest time that works on both Monday and Wednesday.</p>
                 <ul class="tech"><li>JavaScript</li><li>Interval merging</li><li>iCalendar</li></ul>
-                <div class="links"><a class="live" href="./classbell/index.html">Open planner ↗</a><a href="https://github.com/cryoviper/portfolio/tree/main/classbell">Source</a>
+                <div class="links"><a class="live" href="./classbell/index.html">Open planner</a><a href="https://github.com/cryoviper/portfolio/tree/main/classbell">Source</a>
                   <a href="https://github.com/cryoviper/portfolio/tree/main/classbell/test">Tests</a></div>
                 <details class="build"><summary>How the time suggestion works</summary>
                   <p>I combine busy periods across the selected days, then compare the gaps from 08:00 to 20:00. Each suggestion keeps the original duration. If two slots are equally close, the earlier one wins.</p>
@@ -237,12 +238,12 @@
               </div>
             </article>
 
-            <article class="fp">
+            <article class="fp" id="fitcheck">
               <div>
                 <p class="over">03 / Résumé analyzer</p>
-                <h3><a href="https://cryoviper.github.io/resume-analyzer/">Fitcheck</a></h3>
+                <h3><a href="https://cryoviper.github.io/resume-analyzer/" target="_blank" rel="noopener">Fitcheck</a></h3>
                 <p class="desc">
-                  Fitcheck shows which skills from a job posting are missing from a résumé. Edit the sample below to see the score change.
+                  Fitcheck compares a résumé with a job description and highlights missing skills. Edit the sample bullet to see how the score changes.
                 </p>
                 <p class="sample">Your résumé stays in your browser.</p>
                 <ul class="tech">
@@ -275,7 +276,7 @@
                     <div class="meter"><strong>69</strong> / 100</div>
                     <div><b>Résumé score</b><small>8 of 18 job skills found</small></div>
                   </div>
-                  <label for="bullet">Edit the sample résumé</label
+                  <label for="bullet">Edit the sample bullet</label
                   ><textarea rows="2" maxlength="180" id="bullet"></textarea>
                   <div class="rewrite">
                     <button id="better">See a rewrite</button><button id="resetFit">Reset</button>
@@ -288,14 +289,14 @@
                 </div>
               </div>
             </article>
-            <article class="fp">
+            <article class="fp" id="askdoc">
               <div>
                 <p class="over">04 / PDF search</p>
                 <h3>
                   <a href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener">Askdoc</a>
                 </h3>
                 <p class="desc">
-                  Askdoc finds the sentence in a PDF that best matches your question. I’ve put a few notes about my projects here so you can try the search without uploading a file.
+                  Askdoc answers questions with a quote and page number from a PDF. Try searching my project notes here.
                 </p>
                 <ul class="tech">
                   <li>JavaScript</li>
@@ -305,10 +306,7 @@
                 </ul>
                 <div class="links">
                   <a class="live" href="https://cryoviper.github.io/pdf-qa/" target="_blank" rel="noopener"
-                    >Live demo
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
-                      <path d="M5 11l6-6M6 5h5v5" /></svg
-                  ></a>
+                    >Live demo ↗</a>
                   <a href="https://github.com/cryoviper/pdf-qa" target="_blank" rel="noopener">Source</a>
                 </div>
                 <details class="build">
@@ -346,17 +344,19 @@
           </div>
 
           <details class="extras">
-            <summary>More projects</summary>
+            <summary>More projects (5)</summary>
             <div class="grid" id="others"></div>
           </details>
 
           <div class="client" id="clients">
-            <h3>Client work</h3>
-            <p>I took these sites from initial requirements through deployment at Xyron Studio.</p>
+            <div class="sec-head">
+              <span class="mono">~/clients</span>
+              <h3>Client and studio work</h3>
+            </div>
             <ul class="clist">
               <li>
                 <div>
-                  <b>Shiva Dawoliwala, artist portfolio</b
+                  <b>Shiva Dawoliwala · Artist portfolio</b
                   ><span class="d"
                     >New releases appear automatically through the YouTube Data API. Visitors can play tracks through embedded Spotify players.</span
                   >
@@ -365,23 +365,21 @@
               </li>
               <li>
                 <div>
-                  <b>Xyron Studio, studio website</b
+                  <b>Xyron Studio · Studio website</b
                   ><span class="d"
-                    >React, Vite, Tailwind and Framer Motion, with a multi-step intake form, SEO and security
-                    headers.</span
+                    >I built a multi-step project inquiry form in React and styled the site with Tailwind CSS and Framer Motion.</span
                   >
                 </div>
                 <a href="https://xyron.studio" target="_blank" rel="noopener">xyron.studio ↗</a>
               </li>
               <li>
                 <div>
-                  <b>Infinite Parfumes, e-commerce</b
+                  <b>Infinite Parfumes · Online store</b
                   ><span class="d"
-                    >A fragrance store in Flask on cPanel. I configured the deployment to read credentials
-                    from environment variables.</span
+                    >I deployed a Flask storefront on cPanel and moved credentials out of the code into environment variables.</span
                   >
                 </div>
-                <em>client project</em>
+                <em>Flask · cPanel</em>
               </li>
             </ul>
           </div>
@@ -397,9 +395,8 @@
           <div class="about">
             <div>
               <p>
-                At Xyron Studio, I worked directly with clients from the first call through deployment. When I needed a better way to follow up with leads, I built a tracker with Supabase authentication, user roles and a browser dialer.</p>
-              <p>I’m now studying for a <b>BCA at MDSU, Ajmer</b>. I’m working on data structures and learning how to test the code I write.
-              </p>
+                I’m a second-year <b>BCA student at MDSU, Ajmer</b>. I expect to graduate in 2028.</p>
+              <p>Running a small web studio taught me how much work happens after launch. I’ve fixed broken routes on shared hosting and tracked down timing bugs that left pages empty.</p>
               <div class="creds">
                 <strong>Certifications</strong
                 ><span
@@ -453,7 +450,7 @@
         <div class="wrap">
           <div class="sec-head">
             <span class="mono">~/experience</span>
-            <h2 id="exp-h">Experience &amp; Education</h2>
+            <h2 id="exp-h">Experience and education</h2>
           </div>
           <div class="exp">
             <div class="tabs" role="tablist" aria-label="Experience">
@@ -468,7 +465,7 @@
             <div>
               <div class="tabpanel" role="tabpanel" id="p-xyron" aria-labelledby="t-xyron">
                 <h3>Founder &amp; Web Developer <span>@ Xyron Studio</span></h3>
-                <p class="when">Jan 2025 – 2026 · Remote · Studio closed</p>
+                <p class="when">2025–2026 · Remote</p>
                 <ul>
                   <li>
                     Managed client projects in India and abroad, from the first call through deployment and
@@ -479,8 +476,7 @@
                     embeds, and a Flask e-commerce store.
                   </li>
                   <li>
-                    Built the studio's internal tools: a lead tracker with Supabase auth, roles and a browser
-                    dialer, plus serverless AI autofill.
+                    Built a lead tracker with Supabase authentication, role-based access and a browser dialer.
                   </li>
                   <li>
                     Fixed routing errors on cPanel and resolved timing issues that prevented content from
@@ -509,10 +505,10 @@
           <span class="mono">~/contact</span>
           <h2 id="contact-h">Get in touch</h2>
           <p>
-            I’m based in Jaipur (IST, UTC+5:30) and available for paid internships and junior roles on remote teams working with React or Node.js.
+            I’m looking for a paid internship or junior role on a remote team. I work from Jaipur, India (UTC+5:30).
           </p>
           <div class="ctas">
-            <a class="btn primary" href="mailto:hello@xyron.studio">Email me ↗</a
+            <a class="btn primary" href="mailto:hello@xyron.studio">Email me</a
             ><a class="btn" href="https://github.com/cryoviper" target="_blank" rel="noopener">GitHub ↗</a
             ><a
               class="btn"
@@ -522,7 +518,10 @@
               >LinkedIn ↗</a
             >
           </div>
-          <span class="email">hello@xyron.studio</span>
+          <div class="email"><span id="address">hello@xyron.studio</span>
+            <button id="copy-email" type="button" hidden>Copy email</button>
+            <span role="status" id="copy-status"></span>
+          </div>
         </div>
       </section>
     </main>
@@ -536,10 +535,10 @@
     </footer>
 
     <script defer src="assets/three.r128.min.js"></script>
-    <script defer src="assets/desk.js"></script>
+    <script defer src="assets/desk.js?v=work3"></script>
     <script defer src="classbell/calendar.js"></script>
     <script defer src="assets/slots.js"></script>
-    <script defer src="assets/samples.js"></script>
+    <script defer src="assets/samples.js?v=work3"></script>
     <dialog id="commands" aria-label="Command palette">
       <div>
         <header>
@@ -559,6 +558,6 @@
         <footer>↑ ↓ select · Enter run · Esc close</footer>
       </div>
     </dialog>
-    <script defer src="assets/controls.js"></script>
+    <script defer src="assets/controls.js?v=work3"></script>
   </body>
 </html>
